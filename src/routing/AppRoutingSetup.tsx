@@ -1,17 +1,18 @@
-import { AuthRoutingSetup } from '@/auth/AuthRoutingSetup';
-import { RequiredAuth } from '@/auth/RequiredAuth';
-import { ErrorsRoutingSetup } from '@/errors/ErrorsRoutingSetup';
-import DashboardPage from '@/pages/dashboard/DashboardPage';
 import { Navigate, Route, Routes } from 'react-router';
+import { AuthRoutingSetup, AuthGuard } from '@/auth';
+import { ErrorsRoutingSetup } from '@/errors';
+import { DashboardPage } from '@/features/dashboard';
 
 const AppRoutingSetup = () => {
   return (
     <Routes>
-      <Route element={<RequiredAuth />}>
-        <Route path='/' element={<DashboardPage />} />
+      <Route element={<AuthGuard requireAuth />}>
+        <Route index element={<DashboardPage />} />
       </Route>
-      <Route path='error/*' element={<ErrorsRoutingSetup />} />
-      <Route path='auth/*' element={<AuthRoutingSetup />} />
+      <Route path='/error/:code' element={<ErrorsRoutingSetup />} />
+      <Route element={<AuthGuard requireAuth={false} />}>
+        <Route path='auth/*' element={<AuthRoutingSetup />} />
+      </Route>
       <Route path='*' element={<Navigate to='/error/404' />} />
     </Routes>
   );

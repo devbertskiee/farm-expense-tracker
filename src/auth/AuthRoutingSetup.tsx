@@ -1,6 +1,6 @@
 import React from 'react';
 import { Navigate, Route, Routes } from 'react-router';
-import { LoginPage } from './LoginPage';
+import { LoginPage } from './login/LoginPage';
 
 export const AuthRoutingSetup = () => {
   return (

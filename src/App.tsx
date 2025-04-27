@@ -1,11 +1,10 @@
 import '@/App.css';
 import { BrowserRouter } from 'react-router';
-import { AppRoutingSetup } from '@/routing/AppRoutingSetup';
-
+import { AppRouting } from '@/routing';
 function App() {
   return (
     <BrowserRouter>
-      <AppRoutingSetup />
+      <AppRouting />
     </BrowserRouter>
   );
 }
