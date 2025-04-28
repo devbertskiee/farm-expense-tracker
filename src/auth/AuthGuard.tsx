@@ -1,5 +1,7 @@
+import { ScreenLoader } from '@/shared/components';
+import { useAuth } from '@/shared/context';
 import { MainLayout } from '@/shared/layout/MainLayout';
-import React, { FC, PropsWithChildren, useEffect, useState } from 'react';
+import React, { FC, PropsWithChildren } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
 
 interface IAuthGuard {
@@ -7,26 +9,16 @@ interface IAuthGuard {
 }
 
 export const AuthGuard: FC<PropsWithChildren<IAuthGuard>> = ({ children, requireAuth = true }) => {
-  const [isLoading, setIsLoading] = useState(true);
+  const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
 
-  //todo
-  const isAuth = false;
-
-  //todo
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   //simulated loading
-  if (isLoading) {
-    return <div>Loading...</div>;
+  if (loading) {
+    return <ScreenLoader />;
   }
 
   if (requireAuth) {
-    return isAuth ? (
+    return isAuthenticated ? (
       <MainLayout>
         <Outlet />
       </MainLayout>
@@ -34,7 +26,7 @@ export const AuthGuard: FC<PropsWithChildren<IAuthGuard>> = ({ children, require
       <Navigate to='/auth/login' state={{ from: location }} replace />
     );
   } else {
-    return !isAuth ? (
+    return !isAuthenticated ? (
       <>{children ? children : <Outlet />}</>
     ) : (
       <Navigate to='/' state={{ from: location }} replace />
