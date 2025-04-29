@@ -1,6 +1,7 @@
 import { ScreenLoader } from '@/shared/components';
-import { useAuth } from '@/shared/context';
 import { MainLayout } from '@/shared/layout/MainLayout';
+import { PATH } from '@/shared/lib';
+import { useStore } from '@/store';
 import React, { FC, PropsWithChildren } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
 
@@ -9,7 +10,8 @@ interface IAuthGuard {
 }
 
 export const AuthGuard: FC<PropsWithChildren<IAuthGuard>> = ({ children, requireAuth = true }) => {
-  const { isAuthenticated, loading } = useAuth();
+  const isAuthenticated = useStore.use.isAuthenticated();
+  const loading = useStore.use.loading();
   const location = useLocation();
 
   //simulated loading
@@ -23,13 +25,13 @@ export const AuthGuard: FC<PropsWithChildren<IAuthGuard>> = ({ children, require
         <Outlet />
       </MainLayout>
     ) : (
-      <Navigate to='/auth/login' state={{ from: location }} replace />
+      <Navigate to={PATH.toLogin()} state={{ from: location }} replace />
     );
   } else {
     return !isAuthenticated ? (
       <>{children ? children : <Outlet />}</>
     ) : (
-      <Navigate to='/' state={{ from: location }} replace />
+      <Navigate to={PATH.toDashboard()} state={{ from: location }} replace />
     );
   }
 };
