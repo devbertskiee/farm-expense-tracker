@@ -25,7 +25,7 @@ export const LoginPage = () => {
           return {
             form: 'Field error',
             fields: {
-              password: 'Fields required'
+              password: 'Password is required'
             }
           };
         }

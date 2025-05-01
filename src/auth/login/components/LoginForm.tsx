@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/components';
+import { ProfileImage } from '@/shared/components/ProfileImage';
 import { withForm } from '@/shared/hooks';
-import { Avatar, AvatarImage, AvatarFallback } from '@radix-ui/react-avatar';
 import React, { FormEvent } from 'react';
 
 type LoginFormProps = {
@@ -17,10 +17,11 @@ export const LoginForm = withForm({
           <div className='flex flex-col gap-4'>
             <Card>
               <CardHeader className='flex items-center justify-center gap-4'>
-                <Avatar className='h-10 w-10'>
-                  <AvatarImage src='https://github.com/shadcn.png' />
-                  <AvatarFallback>HB</AvatarFallback>
-                </Avatar>
+                <ProfileImage
+                  className='h-10 w-10'
+                  src='https://github.com/shadcn.png'
+                  email={adminEmail}
+                />
                 <div>
                   <CardTitle className='text-2xl'>Welcome Back</CardTitle>
                   <CardDescription>Login as: {adminEmail}</CardDescription>
@@ -37,6 +38,7 @@ export const LoginForm = withForm({
                             labelName='Password'
                             type='password'
                             placeholder='******'
+                            autoFocus
                           />
                         </div>
                       )}

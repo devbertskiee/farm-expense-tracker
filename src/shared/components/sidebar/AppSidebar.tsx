@@ -1,0 +1,54 @@
+import React, { ComponentPropsWithRef, FC } from 'react';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail
+} from '../ui';
+import { CalendarRange } from 'lucide-react';
+import NavMain from './NavMain';
+import { siteConfig } from '@/config';
+import { NavUser } from './NavUser';
+
+const navItems = [
+  {
+    title: 'Cycles',
+    url: '#',
+    icon: CalendarRange,
+    isActive: true
+  }
+];
+
+export const AppSidebar: FC<ComponentPropsWithRef<typeof Sidebar>> = ({ ...props }) => {
+  return (
+    <Sidebar collapsible='icon' {...props}>
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size='lg' asChild>
+              <a href='#'>
+                <div className='flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground'>
+                  {siteConfig.icon && <siteConfig.icon className='size-4' />}
+                </div>
+                <div className='flex flex-col gap-0.5 leading-none'>
+                  <span className='font-semibold'>{siteConfig.appName}</span>
+                </div>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <NavMain items={navItems} />
+      </SidebarContent>
+      <SidebarFooter>
+        <NavUser />
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
+  );
+};

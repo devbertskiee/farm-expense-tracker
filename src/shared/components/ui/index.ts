@@ -8,3 +8,4 @@ export * from './skeleton';
 export * from './tooltip';
 export * from './sonner';
 export * from './avatar';
+export * from './dropdown-menu';

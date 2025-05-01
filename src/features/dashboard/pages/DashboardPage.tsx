@@ -7,12 +7,8 @@ const DashboardPage = () => {
   const authLoading = useStore.use.authLoading();
   const navigate = useNavigate();
   return (
-    <div>
-      Dashboard Page
-      {authLoading && <p>Loading...</p>}
-      <Button disabled={authLoading} onClick={() => logout(navigate)}>
-        Logout
-      </Button>
+    <div className='w-full'>
+      <h1>DashboardPage</h1>
     </div>
   );
 };
