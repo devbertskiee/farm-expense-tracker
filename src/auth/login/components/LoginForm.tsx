@@ -1,87 +1,57 @@
-import React, { ChangeEvent, ComponentPropsWithoutRef, FC, FormEvent } from 'react';
-import {
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Input
-} from '@/shared/components';
-import { cn } from '@/shared/lib';
-import { Label } from '@radix-ui/react-label';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/components';
+import { withForm } from '@/shared/hooks';
+import { Avatar, AvatarImage, AvatarFallback } from '@radix-ui/react-avatar';
+import React, { FormEvent } from 'react';
 
-interface ILoginForm {
-  email: string;
-  password: string;
-  authLoading: boolean;
-  error: string | null;
-  onEmailChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  onPasswordChange: (e: ChangeEvent<HTMLInputElement>) => void;
+type LoginFormProps = {
+  adminEmail: string;
   onSubmit: (e: FormEvent) => void;
-}
+};
 
-type LoginFormProps = ILoginForm & ComponentPropsWithoutRef<'div'>;
-
-export const LoginForm: FC<LoginFormProps> = ({
-  className,
-  email,
-  password,
-  authLoading,
-  error,
-  onEmailChange,
-  onPasswordChange,
-  onSubmit,
-  ...props
-}) => {
-  return (
-    <div className='flex min-h-svh w-full items-center justify-center p-6 md:p-10'>
-      <div className='w-full max-w-sm'>
-        <div className={cn('flex flex-col gap-6', className)} {...props}>
-          <Card>
-            <CardHeader className='text-center'>
-              <CardTitle className='text-2xl'>Login</CardTitle>
-              <CardDescription>Enter your email below to login</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={onSubmit}>
-                <div className='flex flex-col gap-6 text-start'>
-                  <div className='grid gap-2'>
-                    <Label htmlFor='email'>Email</Label>
-                    <Input
-                      id='email'
-                      type='email'
-                      placeholder='example@email.com'
-                      required
-                      autoComplete='off'
-                      value={email}
-                      onChange={onEmailChange}
-                    />
-                  </div>
-
-                  <div className='grid gap-2'>
-                    <Label htmlFor='password'>Password</Label>
-                    <Input
-                      id='password'
-                      type='password'
-                      placeholder='*******'
-                      required
-                      autoComplete='off'
-                      value={password}
-                      onChange={onPasswordChange}
-                    />
-                  </div>
-                  <Button type='submit' className='w-full' disabled={authLoading}>
-                    Login
-                  </Button>
+export const LoginForm = withForm({
+  props: {} as LoginFormProps,
+  render: function Render({ form: loginForm, onSubmit, adminEmail }) {
+    return (
+      <div className='flex min-h-svh w-full items-center justify-center p-6 md:p-10'>
+        <div className='w-full max-w-sm'>
+          <div className='flex flex-col gap-4'>
+            <Card>
+              <CardHeader className='flex items-center justify-center gap-4'>
+                <Avatar className='h-10 w-10'>
+                  <AvatarImage src='https://github.com/shadcn.png' />
+                  <AvatarFallback>HB</AvatarFallback>
+                </Avatar>
+                <div>
+                  <CardTitle className='text-2xl'>Welcome Back</CardTitle>
+                  <CardDescription>Login as: {adminEmail}</CardDescription>
                 </div>
-              </form>
-            </CardContent>
-            {error && <p className='text-red-500 text-sm'>{error}</p>}
-            {authLoading && <p>Loading...</p>}
-          </Card>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={onSubmit}>
+                  <div className='flex flex-col gap-4 text-start'>
+                    <loginForm.AppField
+                      name='password'
+                      children={(field) => (
+                        <div className='grid gap-2'>
+                          <field.TextFieldInput
+                            labelName='Password'
+                            type='password'
+                            placeholder='******'
+                          />
+                        </div>
+                      )}
+                    />
+                    <loginForm.AppForm>
+                      <loginForm.SubscribeError />
+                      <loginForm.SubmitButton label='Login' />
+                    </loginForm.AppForm>
+                  </div>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
-    </div>
-  );
-};
+    );
+  }
+});

@@ -1,41 +1,45 @@
-import { LoginForm } from '@/auth/login';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { FormEvent } from 'react';
 import { useStore } from '@/store';
-
-import { ChangeEvent, FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useAppForm } from '@/shared/hooks';
+import { LoginForm } from './components/LoginForm';
+
+export interface FormData {
+  email: string;
+  password: string;
+}
+
+const adminEmail = import.meta.env.VITE_ADMIN_EMAIL;
+const defaultFormValues: FormData = { email: adminEmail ?? '', password: '' };
 
 export const LoginPage = () => {
-  const [values, setValues] = useState<{ email: string; password: string }>({
-    email: '',
-    password: ''
-  });
   const authenticate = useStore.use.authenticate();
-  const authLoading = useStore.use.authLoading();
-  const error = useStore.use.error();
-
-  const { email, password } = values;
   const navigate = useNavigate();
 
-  const onEmailChange = (e: ChangeEvent<HTMLInputElement>) =>
-    setValues((prev) => ({ ...prev, email: e.target.value }));
+  const loginForm = useAppForm({
+    defaultValues: defaultFormValues,
+    validators: {
+      onSubmit: ({ value }) => {
+        if (!value.password.trim()) {
+          return {
+            form: 'Field error',
+            fields: {
+              password: 'Fields required'
+            }
+          };
+        }
+        return null;
+      }
+    },
+    onSubmit: ({ value }) => authenticate(value.email, value.password, navigate)
+  });
 
-  const onPasswordChange = (e: ChangeEvent<HTMLInputElement>) =>
-    setValues((prev) => ({ ...prev, password: e.target.value }));
-
-  const onSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    authenticate(email, password, navigate);
+    e.stopPropagation();
+    loginForm.handleSubmit();
   };
 
-  const formProps = {
-    authLoading,
-    email,
-    password,
-    error,
-    onEmailChange,
-    onPasswordChange,
-    onSubmit
-  };
-
-  return <LoginForm {...formProps} />;
+  return <LoginForm form={loginForm as any} onSubmit={handleSubmit} adminEmail={adminEmail} />;
 };
