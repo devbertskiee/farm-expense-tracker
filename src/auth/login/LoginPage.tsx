@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { FormEvent } from 'react';
 import { useStore } from '@/store';
-import { useNavigate } from 'react-router';
 import { useAppForm } from '@/shared/hooks';
 import { LoginForm } from './components/LoginForm';
+import { sleep } from '@/shared/lib';
 
 export interface FormData {
   email: string;
@@ -15,7 +15,6 @@ const defaultFormValues: FormData = { email: adminEmail ?? '', password: '' };
 
 export const LoginPage = () => {
   const authenticate = useStore.use.authenticate();
-  const navigate = useNavigate();
 
   const loginForm = useAppForm({
     defaultValues: defaultFormValues,
@@ -32,7 +31,10 @@ export const LoginPage = () => {
         return null;
       }
     },
-    onSubmit: ({ value }) => authenticate(value.email, value.password, navigate)
+    onSubmit: async ({ value }) => {
+      await sleep(1000);
+      authenticate(value.email, value.password);
+    }
   });
 
   const handleSubmit = (e: FormEvent) => {

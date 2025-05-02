@@ -1,14 +1,12 @@
 import { DB } from '@/shared/db';
 import { useStore } from '@/store';
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router';
 
 export const useInitializeAuth = () => {
   const setSession = useStore.use.setSession();
   const setCurrentUser = useStore.use.setCurrentUser();
   const setIsAuthenticated = useStore.use.setIsAuthenticated();
   const setLoading = useStore.use.setIsLoading();
-  const navigate = useNavigate();
 
   useEffect(() => {
     setLoading(true);
@@ -40,5 +38,5 @@ export const useInitializeAuth = () => {
     });
 
     return () => subscription.unsubscribe();
-  }, [navigate]);
+  }, []);
 };

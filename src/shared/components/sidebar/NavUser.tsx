@@ -13,12 +13,10 @@ import {
 } from '../ui';
 import { ChevronsUpDown, LogOut } from 'lucide-react';
 import { useStore } from '@/store';
-import { useNavigate } from 'react-router';
 import { UserProfile } from '../UserProfile';
 
 export const NavUser = () => {
   const isMobile = useSidebar();
-  const navigate = useNavigate();
   const logout = useStore.use.logout();
   return (
     <SidebarMenu>
@@ -45,7 +43,7 @@ export const NavUser = () => {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => logout(navigate)}>
+            <DropdownMenuItem onClick={() => logout()}>
               <LogOut />
               Logout
             </DropdownMenuItem>

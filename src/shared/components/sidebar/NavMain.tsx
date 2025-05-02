@@ -7,6 +7,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem
 } from '../ui';
+import { Link } from 'react-router';
 
 type NavMainProps = {
   items: {
@@ -24,10 +25,12 @@ const NavMain: FC<NavMainProps> = ({ items }) => {
       <SidebarMenu>
         {items.map((item) => (
           <SidebarMenuItem key={item.title}>
-            <SidebarMenuButton tooltip={item.title} isActive={item.isActive}>
-              {item.icon && <item.icon />}
-              <span>{item.title}</span>
-            </SidebarMenuButton>
+            <Link to={item.url}>
+              <SidebarMenuButton tooltip={item.title} isActive={item.isActive}>
+                {item.icon && <item.icon />}
+                <span>{item.title}</span>
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
         ))}
       </SidebarMenu>

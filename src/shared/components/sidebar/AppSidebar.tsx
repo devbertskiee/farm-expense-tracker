@@ -13,13 +13,14 @@ import { CalendarRange } from 'lucide-react';
 import NavMain from './NavMain';
 import { siteConfig } from '@/config';
 import { NavUser } from './NavUser';
+import { PATH } from '@/shared/lib';
+import { Link } from 'react-router';
 
 const navItems = [
   {
     title: 'Cycles',
-    url: '#',
-    icon: CalendarRange,
-    isActive: true
+    url: PATH.toCycleDashboard(),
+    icon: CalendarRange
   }
 ];
 
@@ -30,14 +31,14 @@ export const AppSidebar: FC<ComponentPropsWithRef<typeof Sidebar>> = ({ ...props
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size='lg' asChild>
-              <a href='#'>
+              <Link to={PATH.toDashboard()}>
                 <div className='flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground'>
                   {siteConfig.icon && <siteConfig.icon className='size-4' />}
                 </div>
                 <div className='flex flex-col gap-0.5 leading-none'>
                   <span className='font-semibold'>{siteConfig.appName}</span>
                 </div>
-              </a>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

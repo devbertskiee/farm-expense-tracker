@@ -1,7 +1,6 @@
 import { StateCreator } from 'zustand';
 import { DB } from '@/shared/db';
 import { Session, User } from '@supabase/supabase-js';
-import { PATH, sleep } from '@/shared/lib';
 import { toast } from 'sonner';
 
 //define slice
@@ -17,8 +16,8 @@ export interface AuthSlice {
   setIsAuthenticated: (isAuthenticated: boolean) => void;
   setIsLoading: (loading: boolean) => void;
 
-  authenticate: (email: string, password: string, navigate: (to: string) => void) => Promise<void>;
-  logout: (navigate: (to: string) => void) => Promise<void>;
+  authenticate: (email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
 }
 
 export const createAuthSlice: StateCreator<AuthSlice, [], [], AuthSlice> = (set) => ({
@@ -31,51 +30,39 @@ export const createAuthSlice: StateCreator<AuthSlice, [], [], AuthSlice> = (set)
   setCurrentUser: (currentUser) => set({ currentUser }),
   setIsAuthenticated: (isAuthenticated) => set({ isAuthenticated }),
   setIsLoading: (loading) => set({ loading }),
-  authenticate: async (email, password, navigate) => {
-    // const {
-    //   data: { session, user },
-    //   error: authError
-    // } = await DB.auth.signInWithPassword({ email, password });
-    // if (authError) {
-    //   set({ error: toError(authError.message) });
-    // } else {
-    //   set({ currentUser: user, session, isAuthenticated: !!session });
-    //   navigate(PATH.toDashboard());
-    // }
+  authenticate: async (email, password) => {
     const initiateSignin = DB.auth.signInWithPassword({ email, password });
 
     toast.promise(initiateSignin, {
-      loading: 'Authenticating...',
       success: async ({ data: { session, user }, error }) => {
-        await sleep(1000);
         if (error) {
-          throw new Error(error.message);
-        } else {
-          set({ currentUser: user, session, isAuthenticated: !!session });
-          return 'Authenticated';
+          throw error;
         }
+        set({ currentUser: user, session, isAuthenticated: !!session });
+        return 'Authenticated';
       },
       error: (error: Error) => {
         return error.message;
       },
-      onDismiss: () => navigate(PATH.toDashboard())
+      onDismiss: async () => {
+        set({ loading: true });
+      }
     });
   },
-  logout: async (navigate) => {
+  logout: async () => {
     const initiateLogout = DB.auth.signOut();
 
     toast.promise(initiateLogout, {
       loading: 'Logging off..',
       success: ({ error }) => {
         if (error) {
-          throw new Error(error.message);
+          throw error;
         }
         return 'Successfully logout';
       },
       error: (error: Error) => {
         return error.message;
-      },
-      onDismiss: () => navigate('/auth/login')
+      }
     });
   }
 });

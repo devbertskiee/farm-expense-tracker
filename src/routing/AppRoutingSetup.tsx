@@ -3,12 +3,14 @@ import { AuthRoutingSetup, AuthGuard } from '@/auth';
 import { ErrorsRoutingSetup } from '@/errors';
 import { DashboardPage } from '@/features/dashboard';
 import { PATH } from '@/shared/lib';
+import { CycleRoutingSetup } from '@/features/cycle/CycleRoutingSetup';
 
 const AppRoutingSetup = () => {
   return (
     <Routes>
       <Route element={<AuthGuard requireAuth />}>
         <Route index element={<DashboardPage />} />
+        <Route path='cycles/*' element={<CycleRoutingSetup />} />
       </Route>
       <Route path='/error/:code' element={<ErrorsRoutingSetup />} />
       <Route element={<AuthGuard requireAuth={false} />}>
