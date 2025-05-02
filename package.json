@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "supabase-start": "npx supabase start --ignore-health-check -x imgproxy",
+    "supabase-push": "npx supabase db push",
+    "supabase-dump": "npx supabase db dump --data-only -s public,auth -f supabase/seed.sql",
+    "supabase-stop": "npx supabase stop"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.7",
