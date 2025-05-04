@@ -9,7 +9,7 @@ import {
   SidebarMenuItem,
   SidebarRail
 } from '../ui';
-import { CalendarRange } from 'lucide-react';
+import { CalendarRange, Home } from 'lucide-react';
 import NavMain from './NavMain';
 import { siteConfig } from '@/config';
 import { NavUser } from './NavUser';
@@ -17,6 +17,11 @@ import { PATH } from '@/shared/lib';
 import { Link } from 'react-router';
 
 const navItems = [
+  {
+    title: 'Dashboard',
+    url: PATH.toDashboard(),
+    icon: Home
+  },
   {
     title: 'Cycles',
     url: PATH.toCycleDashboard(),

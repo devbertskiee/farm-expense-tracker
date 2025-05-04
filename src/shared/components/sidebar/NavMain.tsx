@@ -1,5 +1,5 @@
 import { LucideIcon } from 'lucide-react';
-import React, { FC } from 'react';
+import { FC } from 'react';
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -7,18 +7,19 @@ import {
   SidebarMenuButton,
   SidebarMenuItem
 } from '../ui';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 type NavMainProps = {
   items: {
     title: string;
     url: string;
     icon?: LucideIcon;
-    isActive?: boolean;
   }[];
 };
 
 const NavMain: FC<NavMainProps> = ({ items }) => {
+  const location = useLocation();
+
   return (
     <SidebarGroup>
       <SidebarGroupLabel>Platform</SidebarGroupLabel>
@@ -26,7 +27,7 @@ const NavMain: FC<NavMainProps> = ({ items }) => {
         {items.map((item) => (
           <SidebarMenuItem key={item.title}>
             <Link to={item.url}>
-              <SidebarMenuButton tooltip={item.title} isActive={item.isActive}>
+              <SidebarMenuButton tooltip={item.title} isActive={location.pathname === item.url}>
                 {item.icon && <item.icon />}
                 <span>{item.title}</span>
               </SidebarMenuButton>

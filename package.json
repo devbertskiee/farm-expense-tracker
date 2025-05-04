@@ -11,7 +11,8 @@
     "supabase-start": "npx supabase start --ignore-health-check -x imgproxy",
     "supabase-push": "npx supabase db push",
     "supabase-dump": "npx supabase db dump --data-only -s public,auth -f supabase/seed.sql",
-    "supabase-stop": "npx supabase stop"
+    "supabase-stop": "npx supabase stop",
+    "supabase-status": "npx supabase status"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.7",
@@ -24,6 +25,8 @@
     "@supabase/supabase-js": "^2.49.4",
     "@tailwindcss/vite": "^4.1.4",
     "@tanstack/react-form": "^1.9.0",
+    "@tanstack/react-query": "^5.75.1",
+    "@tanstack/react-query-devtools": "^5.75.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.503.0",
@@ -39,6 +42,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.22.0",
+    "@tanstack/eslint-plugin-query": "^5.74.7",
     "@types/node": "^22.14.1",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
@@ -50,7 +54,7 @@
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^16.0.0",
     "prettier": "^3.5.3",
-    "supabase": "^2.22.6",
+    "supabase": "2.22.5",
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.26.1",
     "vite": "^6.3.1"
