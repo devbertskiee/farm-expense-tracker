@@ -7,9 +7,5 @@ interface FieldInfoProps {
 }
 
 export const FieldInfo: FC<FieldInfoProps> = ({ fieldApi, message }) => {
-  if (fieldApi || message) {
-    return <p className='text-red-500 text-sm'>{fieldApi?.state.meta.errors || message}</p>;
-  }
-
-  return null;
+  return <p className='text-red-500 text-sm'>{fieldApi ? fieldApi.state.meta.errors : message}</p>;
 };

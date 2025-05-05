@@ -6,13 +6,16 @@ export const SubscribeError = () => {
   return (
     <form.Subscribe
       selector={({ errorMap }) => [errorMap]}
-      children={([errorMap]) => (
-        <>
-          {typeof errorMap.onSubmit === 'object' ? (
-            <FieldInfo message={errorMap.onSubmit?.message} />
-          ) : null}
-        </>
-      )}
+      children={([errorMap]) => {
+        console.log(errorMap);
+        return (
+          <>
+            {typeof errorMap.onSubmit === 'object' ? (
+              <FieldInfo message={errorMap.onSubmit?.message} />
+            ) : null}
+          </>
+        );
+      }}
     />
   );
 };
