@@ -1,59 +1,110 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/components';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  Select,
+  FormControl,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+  FormMessage,
+  Button,
+  Input
+} from '@/shared/components/ui';
 import { ProfileImage } from '@/shared/components/ProfileImage';
-import { withForm } from '@/shared/hooks';
-import React, { FormEvent } from 'react';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { LoginFormSchema } from '../loginFormSchema';
+import { FC } from 'react';
+import { siteConfig } from '@/config';
 
 type LoginFormProps = {
-  adminEmail: string;
-  onSubmit: (e: FormEvent) => void;
+  form: ReturnType<typeof useForm<LoginFormSchema>>;
+  onSubmit: SubmitHandler<LoginFormSchema>;
 };
 
-export const LoginForm = withForm({
-  props: {} as LoginFormProps,
-  render: function Render({ form: loginForm, onSubmit, adminEmail }) {
-    return (
-      <div className='flex min-h-svh w-full items-center justify-center p-6 md:p-10'>
-        <div className='w-full max-w-sm'>
-          <div className='flex flex-col gap-4'>
-            <Card>
-              <CardHeader className='flex items-center justify-center gap-4'>
-                <ProfileImage
-                  className='h-10 w-10'
-                  src='https://github.com/shadcn.png'
-                  email={adminEmail}
-                />
-                <div>
-                  <CardTitle className='text-2xl'>Welcome Back</CardTitle>
-                  <CardDescription>Login as: {adminEmail}</CardDescription>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={onSubmit}>
-                  <div className='flex flex-col gap-4 text-start'>
-                    <loginForm.AppField
-                      name='password'
-                      children={(field) => (
-                        <div className='grid gap-2'>
-                          <field.TextFieldInput
-                            labelName='Password'
+export const LoginForm: FC<LoginFormProps> = ({ form, onSubmit }) => {
+  const {
+    control,
+    formState: { isSubmitting }
+  } = form;
+  return (
+    <div className='flex min-h-svh w-full items-center justify-center p-6 md:p-10'>
+      <div className='w-full max-w-sm'>
+        <div className='flex flex-col gap-4'>
+          <Card>
+            <CardHeader className='flex items-center justify-center gap-2'>
+              <ProfileImage className='h-10 w-10' src='https://github.com/shadcn.png' email='ss' />
+              <div>
+                <CardTitle className='text-2xl'>Welcome Back</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className='flex flex-col gap-3'>
+                  <FormField
+                    control={control}
+                    name='email'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Select Email</FormLabel>
+                        <Select
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          disabled={isSubmitting}
+                        >
+                          <FormControl className='w-full'>
+                            <SelectTrigger>
+                              <SelectValue placeholder='Choose email to login' />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {siteConfig.accounts.map((acc) => (
+                              <SelectItem key={acc.name} value={acc.email}>
+                                {acc.email}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={control}
+                    name='password'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Password</FormLabel>
+                        <FormControl>
+                          <Input
                             type='password'
                             placeholder='******'
-                            autoFocus
+                            onChange={field.onChange}
+                            value={field.value}
+                            disabled={isSubmitting}
+                            autoComplete='off'
                           />
-                        </div>
-                      )}
-                    />
-                    <loginForm.AppForm>
-                      <loginForm.SubscribeError />
-                      <loginForm.SubmitButton label='Login' />
-                    </loginForm.AppForm>
-                  </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button disabled={isSubmitting} type='submit' className='w-full'>
+                    Login
+                  </Button>
                 </form>
-              </CardContent>
-            </Card>
-          </div>
+              </Form>
+            </CardContent>
+          </Card>
         </div>
       </div>
-    );
-  }
-});
+    </div>
+  );
+};

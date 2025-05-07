@@ -1,47 +1,28 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { FormEvent } from 'react';
-import { useStore } from '@/store';
-import { useAppForm } from '@/shared/hooks';
 import { LoginForm } from './components/LoginForm';
-import { sleep } from '@/shared/lib';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { LoginFormSchema, defaultValues, loginFormSchema } from './loginFormSchema';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useStore } from '@/store/useStore';
+import { sleep } from '@/shared/lib/utils';
 
 export interface FormData {
   email: string;
   password: string;
 }
 
-const adminEmail = import.meta.env.VITE_ADMIN_EMAIL;
-const defaultFormValues: FormData = { email: adminEmail ?? '', password: '' };
-
 export const LoginPage = () => {
   const authenticate = useStore.use.authenticate();
-
-  const loginForm = useAppForm({
-    defaultValues: defaultFormValues,
-    validators: {
-      onSubmit: ({ value }) => {
-        if (!value.password.trim()) {
-          return {
-            form: 'Field error',
-            fields: {
-              password: 'Password is required'
-            }
-          };
-        }
-        return null;
-      }
-    },
-    onSubmit: async ({ value }) => {
-      await sleep(1000);
-      authenticate(value.email, value.password);
-    }
+  const loginForm = useForm<LoginFormSchema>({
+    mode: 'onSubmit',
+    defaultValues,
+    resolver: zodResolver(loginFormSchema)
   });
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    loginForm.handleSubmit();
+  const onSubmit: SubmitHandler<LoginFormSchema> = async (value) => {
+    await sleep(1000);
+    authenticate(value.email, value.password);
   };
 
-  return <LoginForm form={loginForm as any} onSubmit={handleSubmit} adminEmail={adminEmail} />;
+  return <LoginForm form={loginForm} onSubmit={onSubmit} />;
 };

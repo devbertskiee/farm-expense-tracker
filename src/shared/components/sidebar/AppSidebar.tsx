@@ -8,12 +8,12 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail
-} from '../ui';
+} from '@/shared/components/ui';
 import { CalendarRange, Home } from 'lucide-react';
 import NavMain from './NavMain';
 import { siteConfig } from '@/config';
 import { NavUser } from './NavUser';
-import { PATH } from '@/shared/lib';
+import { PATH } from '@/shared/lib/path';
 import { Link } from 'react-router';
 
 const navItems = [

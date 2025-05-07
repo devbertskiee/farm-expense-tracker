@@ -32,16 +32,19 @@ const buttonVariants = cva(
   }
 );
 
-function Button({
-  className,
-  variant,
-  size,
-  asChild = false,
-  ...props
-}: React.ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-  }) {
+const Button = React.forwardRef(function Button(
+  {
+    className,
+    variant,
+    size,
+    asChild = false,
+    ...props
+  }: React.ComponentProps<'button'> &
+    VariantProps<typeof buttonVariants> & {
+      asChild?: boolean;
+    },
+  ref: React.ForwardedRef<HTMLButtonElement>
+) {
   const Comp = asChild ? Slot : 'button';
 
   return (
@@ -49,8 +52,9 @@ function Button({
       data-slot='button'
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
+      ref={ref}
     />
   );
-}
+});
 
 export { Button, buttonVariants };

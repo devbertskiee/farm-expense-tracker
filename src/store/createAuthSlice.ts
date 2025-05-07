@@ -1,5 +1,5 @@
 import { StateCreator } from 'zustand';
-import { DB } from '@/shared/db';
+import { DB } from '@/shared/db/supabase-client';
 import { Session, User } from '@supabase/supabase-js';
 import { toast } from 'sonner';
 

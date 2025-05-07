@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { XIcon } from 'lucide-react';
 
@@ -8,9 +8,12 @@ function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>)
   return <DialogPrimitive.Root data-slot='dialog' {...props} />;
 }
 
-function DialogTrigger({ ...props }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
-  return <DialogPrimitive.Trigger data-slot='dialog-trigger' {...props} />;
-}
+const DialogTrigger = React.forwardRef(function DialogTrigger(
+  { ...props }: React.ComponentProps<typeof DialogPrimitive.Trigger>,
+  ref: React.ForwardedRef<HTMLButtonElement>
+) {
+  return <DialogPrimitive.Trigger data-slot='dialog-trigger' {...props} ref={ref} />;
+});
 
 function DialogPortal({ ...props }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
   return <DialogPrimitive.Portal data-slot='dialog-portal' {...props} />;

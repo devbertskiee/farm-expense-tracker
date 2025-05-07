@@ -1,8 +1,7 @@
-import '@/App.css';
 import { BrowserRouter } from 'react-router';
-import { AppRouting } from '@/routing';
-import { Toaster } from '@/shared/components';
-import AppQueryClient from './shared/context/AppQueryClient';
+import { AppRouting } from '@/routing/AppRouting';
+import { Toaster } from '@/shared/components/ui';
+import AppQueryClient from '@/shared/context/AppQueryClient';
 
 function App() {
   return (

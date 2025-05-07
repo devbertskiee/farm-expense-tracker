@@ -1,7 +1,7 @@
-import { ScreenLoader } from '@/shared/components';
+import { ScreenLoader } from '@/shared/components/ScreenLoader';
 import { MainLayout } from '@/shared/layout/MainLayout';
-import { PATH } from '@/shared/lib';
-import { useStore } from '@/store';
+import { PATH } from '@/shared/lib/path';
+import { useStore } from '@/store/useStore';
 import React, { FC, PropsWithChildren } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
 

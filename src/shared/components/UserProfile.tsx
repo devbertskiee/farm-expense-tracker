@@ -1,5 +1,5 @@
 import { siteConfig } from '@/config';
-import { useStore } from '@/store';
+import { useStore } from '@/store/useStore';
 import { ProfileImage } from './ProfileImage';
 
 export const UserProfile = () => {

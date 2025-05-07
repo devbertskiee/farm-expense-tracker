@@ -1,5 +1,5 @@
-import { Tables } from '../database.types';
-import { DB } from '../supabase-client';
+import { Tables } from '@/shared/db/database.types';
+import { DB } from '@/shared/db/supabase-client';
 
 export type Cycle = Tables<'cycle'>;
 
