@@ -1,4 +1,4 @@
-import { useInitializeAuth } from '@/auth';
+import { useInitializeAuth } from '@/auth/useInitializeAuth';
 import { AppRoutingSetup } from './AppRoutingSetup';
 
 export const AppRouting = () => {

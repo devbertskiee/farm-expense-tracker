@@ -1,13 +1,13 @@
-import { LucideIcon } from 'lucide-react';
 import { FC } from 'react';
+import { Link, useLocation } from 'react-router';
+import { LucideIcon } from 'lucide-react';
 import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem
-} from '../ui';
-import { Link, useLocation } from 'react-router';
+} from '@/shared/components/ui';
 
 type NavMainProps = {
   items: {

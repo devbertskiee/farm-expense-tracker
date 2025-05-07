@@ -1,11 +1,6 @@
-import React, { FC, PropsWithChildren } from 'react';
-import {
-  AppSidebar,
-  Separator,
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger
-} from '../components';
+import { FC, PropsWithChildren } from 'react';
+import { Separator, SidebarInset, SidebarProvider, SidebarTrigger } from '@/shared/components/ui';
+import { AppSidebar } from '@/shared/components/sidebar/AppSidebar';
 
 export const MainLayout: FC<PropsWithChildren> = ({ children }) => {
   return (

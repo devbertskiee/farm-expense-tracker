@@ -1,5 +1,5 @@
-import { DB } from '@/shared/db';
-import { useStore } from '@/store';
+import { DB } from '@/shared/db/supabase-client';
+import { useStore } from '@/store/useStore';
 import { useEffect } from 'react';
 
 export const useInitializeAuth = () => {

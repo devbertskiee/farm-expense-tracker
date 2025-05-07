@@ -1,10 +1,8 @@
-import { Button } from '@/shared/components';
-import { useStore } from '@/store';
 import { useNavigate } from 'react-router';
+import { useStore } from '@/store/useStore';
 
 const DashboardPage = () => {
   const logout = useStore.use.logout();
-  const authLoading = useStore.use.authLoading();
   const navigate = useNavigate();
   return (
     <div className='w-full'>

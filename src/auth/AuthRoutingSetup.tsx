@@ -1,7 +1,6 @@
-import React from 'react';
 import { Navigate, Route, Routes } from 'react-router';
 import { LoginPage } from './login/LoginPage';
-import { PATH } from '@/shared/lib';
+import { PATH } from '@/shared/lib/path';
 
 export const AuthRoutingSetup = () => {
   return (

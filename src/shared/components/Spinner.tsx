@@ -1,5 +1,5 @@
 import { ComponentPropsWithoutRef, FC } from 'react';
-import { cn } from '../lib';
+import { cn } from '@/shared/lib/utils';
 
 export const Spinner: FC<ComponentPropsWithoutRef<'svg'>> = ({ className, ...props }) => {
   return (

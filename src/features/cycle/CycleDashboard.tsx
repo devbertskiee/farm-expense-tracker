@@ -1,4 +1,4 @@
-import { Button } from '@/shared/components';
+import { Button } from '@/shared/components/ui';
 import { useCyclesQuery } from './cycle-queries';
 
 export const CycleDashboard = () => {

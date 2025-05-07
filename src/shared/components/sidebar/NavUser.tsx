@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -10,9 +9,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '../ui';
+} from '@/shared/components/ui';
 import { ChevronsUpDown, LogOut } from 'lucide-react';
-import { useStore } from '@/store';
+import { useStore } from '@/store/useStore';
 import { UserProfile } from '../UserProfile';
 
 export const NavUser = () => {
@@ -22,7 +21,7 @@ export const NavUser = () => {
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
-          <DropdownMenuTrigger className='w-full'>
+          <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size='lg'
               className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground w-full'
