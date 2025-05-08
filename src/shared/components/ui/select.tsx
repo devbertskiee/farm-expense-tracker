@@ -16,17 +16,14 @@ function SelectValue({ ...props }: React.ComponentProps<typeof SelectPrimitive.V
   return <SelectPrimitive.Value data-slot='select-value' {...props} />;
 }
 
-const SelectTrigger = React.forwardRef(function SelectTrigger(
-  {
-    className,
-    size = 'default',
-    children,
-    ...props
-  }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
-    size?: 'sm' | 'default';
-  },
-  ref: React.ForwardedRef<HTMLButtonElement>
-) {
+function SelectTrigger({
+  className,
+  size = 'default',
+  children,
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+  size?: 'sm' | 'default';
+}) {
   return (
     <SelectPrimitive.Trigger
       data-slot='select-trigger'
@@ -36,7 +33,6 @@ const SelectTrigger = React.forwardRef(function SelectTrigger(
         className
       )}
       {...props}
-      ref={ref}
     >
       {children}
       <SelectPrimitive.Icon asChild>
@@ -44,7 +40,7 @@ const SelectTrigger = React.forwardRef(function SelectTrigger(
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
-});
+}
 
 function SelectContent({
   className,

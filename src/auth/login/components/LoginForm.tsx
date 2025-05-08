@@ -1,3 +1,4 @@
+import { FC } from 'react';
 import {
   Card,
   CardHeader,
@@ -20,8 +21,7 @@ import {
 import { ProfileImage } from '@/shared/components/ProfileImage';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { LoginFormSchema } from '../loginFormSchema';
-import { FC } from 'react';
-import { siteConfig } from '@/config';
+import { useStore } from '@/store/useStore';
 
 type LoginFormProps = {
   form: ReturnType<typeof useForm<LoginFormSchema>>;
@@ -33,6 +33,9 @@ export const LoginForm: FC<LoginFormProps> = ({ form, onSubmit }) => {
     control,
     formState: { isSubmitting }
   } = form;
+
+  const allUsers = useStore.use.usersList();
+
   return (
     <div className='flex min-h-svh w-full items-center justify-center p-6 md:p-10'>
       <div className='w-full max-w-sm'>
@@ -64,9 +67,9 @@ export const LoginForm: FC<LoginFormProps> = ({ form, onSubmit }) => {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            {siteConfig.accounts.map((acc) => (
-                              <SelectItem key={acc.name} value={acc.email}>
-                                {acc.email}
+                            {allUsers.map((user) => (
+                              <SelectItem key={user.id} value={user.email!}>
+                                {user.email}
                               </SelectItem>
                             ))}
                           </SelectContent>

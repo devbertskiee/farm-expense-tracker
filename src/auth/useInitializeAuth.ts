@@ -1,4 +1,6 @@
+import { fetchAllUsers } from '@/shared/db/query/authQuery';
 import { DB } from '@/shared/db/supabase-client';
+import { sleep } from '@/shared/lib/utils';
 import { useStore } from '@/store/useStore';
 import { useEffect } from 'react';
 
@@ -7,10 +9,12 @@ export const useInitializeAuth = () => {
   const setCurrentUser = useStore.use.setCurrentUser();
   const setIsAuthenticated = useStore.use.setIsAuthenticated();
   const setLoading = useStore.use.setIsLoading();
+  const setUsersList = useStore.use.setUsersList();
 
   useEffect(() => {
     setLoading(true);
     const getAuthData = async () => {
+      const allUsers = await fetchAllUsers();
       const {
         data: { session }
       } = await DB.auth.getSession();
@@ -19,12 +23,12 @@ export const useInitializeAuth = () => {
       } = await DB.auth.getUser();
 
       //fake delay
-      setTimeout(() => {
-        setSession(session);
-        setCurrentUser(user);
-        setIsAuthenticated(!!session);
-        setLoading(false);
-      }, 1000);
+      await sleep(1000);
+      setUsersList(allUsers);
+      setSession(session);
+      setCurrentUser(user);
+      setIsAuthenticated(!!session);
+      setLoading(false);
     };
 
     // call

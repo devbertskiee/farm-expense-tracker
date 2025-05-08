@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Cycle, fetchCycles } from '../../shared/db/query/Cycle';
+import { Cycle, fetchCycles } from '../../shared/db/query/cycleQuery';
 
 const cycleKeys = {
   all: ['cycles'] as const

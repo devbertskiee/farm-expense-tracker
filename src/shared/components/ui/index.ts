@@ -12,3 +12,5 @@ export * from './skeleton';
 export * from './sonner';
 export * from './form';
 export * from './select';
+export * from './popover';
+export * from './calendar';
