@@ -3,19 +3,32 @@ import { useBoolean } from 'usehooks-ts';
 import { defaultValues, newCycleFormSchema, NewCycleFormSchema } from './newCycleFormSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { NewCycleForm } from './components/NewCycleForm';
+import { useAddNewCycleMutation } from './cycle-mutation';
 
 export const NewCycle = () => {
   const { value: open, setValue: setOpen } = useBoolean();
-
+  const { onMutateNewCycle } = useAddNewCycleMutation();
   const newFormCycle = useForm<NewCycleFormSchema>({
     defaultValues,
     resolver: zodResolver(newCycleFormSchema)
   });
 
-  const onSubmit: SubmitHandler<NewCycleFormSchema> = async (value) => {
-    console.log(value);
-    // setOpen(false);
+  const onSubmit: SubmitHandler<NewCycleFormSchema> = async (data) => {
+    onMutateNewCycle(data, {
+      onSuccess: () => {
+        newFormCycle.reset();
+        setOpen(false);
+      },
+      onError: () => setOpen(true)
+    });
   };
 
-  return <NewCycleForm form={newFormCycle} onSubmit={onSubmit} open={open} setOpen={setOpen} />;
+  const props = {
+    form: newFormCycle,
+    onSubmit,
+    open,
+    setOpen
+  };
+
+  return <NewCycleForm {...props} />;
 };

@@ -14,7 +14,6 @@ export const fetchCycles = async (): Promise<Cycle[]> => {
 
 export const addNewCycle = async (cycle: CycleFormProps) => {
   const { data, error } = await DB.from('cycle').insert(cycle).select();
-
   if (error) throw new Error(error.message);
 
   return data;

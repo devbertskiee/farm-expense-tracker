@@ -9,7 +9,7 @@ function App() {
       <AppQueryClient>
         <AppRouting />
       </AppQueryClient>
-      <Toaster duration={1000} position='bottom-center' richColors />
+      <Toaster duration={1000} position='bottom-center' />
     </BrowserRouter>
   );
 }

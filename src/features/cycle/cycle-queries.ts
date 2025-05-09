@@ -23,3 +23,5 @@ export const useCyclesQuery = (
 };
 
 export const useCyclesCountQuery = () => useCyclesQuery((data) => data.length);
+
+export { cycleKeys };

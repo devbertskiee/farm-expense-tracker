@@ -160,7 +160,9 @@ export const NewCycleForm: FC<NewCycleFormProps> = ({ form, open, setOpen, onSub
                           mode='single'
                           selected={field.value}
                           onSelect={field.onChange}
-                          disabled={(date) => date > new Date() || date < new Date('1900-01-01')}
+                          disabled={(date) =>
+                            date > new Date() || date < new Date('1900-01-01') || isSubmitting
+                          }
                           initialFocus
                         />
                       </PopoverContent>
@@ -171,7 +173,7 @@ export const NewCycleForm: FC<NewCycleFormProps> = ({ form, open, setOpen, onSub
               />
               <FormField
                 control={control}
-                name='owner'
+                name='owner_id'
                 render={({ field }) => (
                   <FormItem className='w-full'>
                     <FormLabel htmlFor={field.name}>Owner</FormLabel>
@@ -199,12 +201,14 @@ export const NewCycleForm: FC<NewCycleFormProps> = ({ form, open, setOpen, onSub
               />
             </div>
             <DialogFooter className='flex gap-4 flex-col'>
-              <Button type='submit'>Add</Button>
               <DialogClose asChild>
-                <Button onClick={() => form.reset()} variant='outline'>
+                <Button disabled={isSubmitting} onClick={() => form.reset()} variant='outline'>
                   Cancel
                 </Button>
               </DialogClose>
+              <Button disabled={isSubmitting} type='submit'>
+                Create cycle
+              </Button>
             </DialogFooter>
           </form>
         </Form>
