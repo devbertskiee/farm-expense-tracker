@@ -1,27 +1,23 @@
+import { DataTable } from '@/shared/components/DataTable';
 import { useCyclesQuery } from './cycle-queries';
+import { columns } from './components/Column';
 import { NewCycle } from './NewCycle';
 
 export const CycleDashboard = () => {
-  const { cyclesData, hasCycleError, cycleError, isCyclePending } = useCyclesQuery();
+  const { cyclesData, hasCycleError, isCyclePending, cycleError } = useCyclesQuery();
 
   if (isCyclePending) {
-    return <p>Loading...</p>;
+    return <p>Loading..</p>;
   }
 
   if (hasCycleError) {
-    return <p>Error: {cycleError?.message}</p>;
+    return <p>{cycleError?.message}</p>;
   }
 
   return (
-    <div className='p-4'>
-      <div className='flex justify-between'>
-        <h1>Cycles</h1>
-        <NewCycle />
-      </div>
-      <ul>
-        {Array.isArray(cyclesData) &&
-          cyclesData?.map((cycle) => <li key={cycle.id}>{cycle.cycle_name}</li>)}
-      </ul>
+    <div className='container mx-auto py-10'>
+      <NewCycle />
+      <DataTable columns={columns} data={cyclesData || []} />
     </div>
   );
 };

@@ -10,12 +10,14 @@
     "preview": "vite preview",
     "shadcn": "npx shadcn@latest add",
     "supabase-start": "npx supabase start --ignore-health-check -x imgproxy",
-    "supabase-push": "npx supabase db push",
+    "supabase-push": "npx supabase db push --include-seed",
     "supabase-link": "npx supabase link",
-    "supabase-dump": "npx supabase db dump --data-only -s public,auth -f supabase/seed.sql",
+    "supabase-dump": "npx supabase db dump --local --data-only -s public,auth -f supabase/seed.sql",
     "supabase-stop": "npx supabase stop",
     "supabase-status": "npx supabase status",
-    "supabase-reset": "npx supabase db reset"
+    "supabase-reset": "npx supabase db reset",
+    "supabase-types": "npx supabase gen types typescript --local > src/shared/db/database.types.ts",
+    "supabase-migrate": "npx supabase db diff -f"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
@@ -32,6 +34,7 @@
     "@tailwindcss/vite": "^4.1.4",
     "@tanstack/react-query": "^5.75.1",
     "@tanstack/react-query-devtools": "^5.75.1",
+    "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",

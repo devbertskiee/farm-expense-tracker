@@ -1,0 +1,44 @@
+import { CycleResponse } from '@/shared/db/query/cycleQuery';
+import { ColumnDef } from '@tanstack/react-table';
+import { format } from 'date-fns';
+import { RowActions } from './RowActions';
+
+export const columns: ColumnDef<CycleResponse>[] = [
+  {
+    accessorKey: 'cycle_name',
+    header: 'Cycle'
+  },
+  {
+    accessorKey: 'number_of_heads',
+    header: '# of Heads'
+  },
+  {
+    accessorKey: 'initial_capital',
+    header: 'Starting Capital'
+  },
+  {
+    accessorKey: 'is_harvested',
+    header: 'Status'
+  },
+  {
+    accessorKey: 'purchased_date',
+    header: 'Date Purchased',
+    cell: ({ row }) => {
+      const purchasedDate: CycleResponse['purchased_date'] = row.getValue('purchased_date');
+      return format(purchasedDate, 'PPP');
+    }
+  },
+  {
+    accessorKey: 'users',
+    header: 'Owner',
+    cell: ({ row }) => {
+      const user: CycleResponse['users'] = row.getValue('users');
+
+      return user?.email;
+    }
+  },
+  {
+    id: 'actions',
+    cell: ({ row }) => <RowActions row={row} />
+  }
+];
