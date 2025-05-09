@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { LoginForm } from './components/LoginForm';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { LoginFormSchema, defaultValues, loginFormSchema } from './loginFormSchema';
