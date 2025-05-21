@@ -1,0 +1,64 @@
+import { Dispatch, FC, SetStateAction } from 'react';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { cycleFormSchema, CycleFormSchema, defaultValues } from './cycleFormSchema';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { CycleForm } from '@/features/cycle/components/CycleForm';
+import { useAddNewCycleMutation, useUpdateCycleMutation } from '@/features/cycle/service/mutation';
+import { CycleResponse } from '@/features/cycle/service/api';
+
+type CycleFormContainerProps = {
+  cycle?: CycleResponse;
+  open: boolean;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+};
+
+export const CycleFormContainer: FC<CycleFormContainerProps> = ({ cycle, setOpen }) => {
+  const isEditing = !!cycle;
+  const addNewCycleMutation = useAddNewCycleMutation();
+  const updateCycleMutation = useUpdateCycleMutation();
+
+  const newFormCycle = useForm<CycleFormSchema>({
+    resolver: zodResolver(cycleFormSchema),
+    mode: 'onSubmit',
+    defaultValues: isEditing
+      ? {
+          cycle_name: cycle.cycle_name,
+          initial_capital: cycle.initial_capital,
+          is_harvested: cycle.is_harvested,
+          number_of_heads: cycle.number_of_heads,
+          owner_id: cycle.owner_id,
+          purchased_date: new Date(cycle.purchased_date!)
+        }
+      : defaultValues
+  });
+
+  const handleFormCloseReset = () => {
+    newFormCycle.reset();
+    setOpen(false);
+  };
+
+  const onSubmit: SubmitHandler<CycleFormSchema> = async (data) => {
+    if (isEditing) {
+      updateCycleMutation.mutate(
+        { ...data, id: cycle.id! },
+        {
+          onSuccess: handleFormCloseReset,
+          onError: () => setOpen(true)
+        }
+      );
+    } else {
+      addNewCycleMutation.mutate(data, {
+        onSuccess: handleFormCloseReset,
+        onError: () => setOpen(true)
+      });
+    }
+  };
+
+  const props = {
+    form: newFormCycle,
+    onSubmit,
+    isEditing
+  };
+
+  return <CycleForm {...props} />;
+};

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const newCycleFormSchema = z.object({
+const cycleFormSchema = z.object({
   cycle_name: z.string().trim().min(6),
   number_of_heads: z.coerce.number().min(1),
   initial_capital: z.coerce.number().min(1),
@@ -9,9 +9,9 @@ const newCycleFormSchema = z.object({
   is_harvested: z.boolean()
 });
 
-type NewCycleFormSchema = z.infer<typeof newCycleFormSchema>;
+type CycleFormSchema = z.infer<typeof cycleFormSchema>;
 
-const defaultValues: NewCycleFormSchema = {
+const defaultValues: CycleFormSchema = {
   cycle_name: '',
   number_of_heads: 1,
   initial_capital: 1,
@@ -20,4 +20,4 @@ const defaultValues: NewCycleFormSchema = {
   owner_id: ''
 };
 
-export { newCycleFormSchema, defaultValues, type NewCycleFormSchema };
+export { cycleFormSchema, defaultValues, type CycleFormSchema };

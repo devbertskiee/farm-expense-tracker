@@ -1,4 +1,6 @@
-import React, { ComponentPropsWithRef, FC } from 'react';
+import { ComponentPropsWithRef, FC } from 'react';
+import { Link } from 'react-router';
+import { CalendarRange, Home } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -9,12 +11,10 @@ import {
   SidebarMenuItem,
   SidebarRail
 } from '@/shared/components/ui';
-import { CalendarRange, Home } from 'lucide-react';
-import NavMain from './NavMain';
 import { siteConfig } from '@/config';
-import { NavUser } from './NavUser';
+import NavMain from '@/shared/components/sidebar/NavMain';
+import { NavUser } from '@/shared/components/sidebar/NavUser';
 import { PATH } from '@/shared/lib/path';
-import { Link } from 'react-router';
 
 const navItems = [
   {

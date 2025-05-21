@@ -1,4 +1,4 @@
-import { CycleResponse } from '@/shared/db/query/cycleQuery';
+import { CycleResponse } from '@/features/cycle/service/api';
 import { ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { RowActions } from './RowActions';

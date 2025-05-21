@@ -15,6 +15,7 @@ export const useInitializeAuth = () => {
     setLoading(true);
     const getAuthData = async () => {
       const allUsers = await fetchAllUsers();
+
       const {
         data: { session }
       } = await DB.auth.getSession();

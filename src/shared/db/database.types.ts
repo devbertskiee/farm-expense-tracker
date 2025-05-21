@@ -38,7 +38,7 @@ export type Database = {
         Row: {
           created_at: string
           cycle_name: string
-          id: number
+          id: string
           initial_capital: number
           is_harvested: boolean
           number_of_heads: number
@@ -48,7 +48,7 @@ export type Database = {
         Insert: {
           created_at?: string
           cycle_name: string
-          id?: number
+          id?: string
           initial_capital: number
           is_harvested?: boolean
           number_of_heads: number
@@ -58,7 +58,7 @@ export type Database = {
         Update: {
           created_at?: string
           cycle_name?: string
-          id?: number
+          id?: string
           initial_capital?: number
           is_harvested?: boolean
           number_of_heads?: number
@@ -67,7 +67,7 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "cycle_owner_id_fkey1"
+            foreignKeyName: "cycle_owner_id_fkey"
             columns: ["owner_id"]
             isOneToOne: false
             referencedRelation: "users"
