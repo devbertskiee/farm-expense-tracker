@@ -14,7 +14,12 @@ export const columns: ColumnDef<CycleResponse>[] = [
   },
   {
     accessorKey: 'initial_capital',
-    header: 'Starting Capital'
+    header: 'Starting Capital',
+    cell: ({ row }) => {
+      const capital = Number(row.getValue('initial_capital')).toFixed(2);
+
+      return <p>{`₱ ${capital}`}</p>;
+    }
   },
   {
     accessorKey: 'is_harvested',
@@ -24,7 +29,7 @@ export const columns: ColumnDef<CycleResponse>[] = [
     accessorKey: 'purchased_date',
     header: 'Date Purchased',
     cell: ({ row }) => {
-      const purchasedDate: CycleResponse['purchased_date'] = row.getValue('purchased_date');
+      const purchasedDate: CycleResponse['purchased_date'] = row.getValue('purchased_date')!;
       return format(purchasedDate, 'PPP');
     }
   },
