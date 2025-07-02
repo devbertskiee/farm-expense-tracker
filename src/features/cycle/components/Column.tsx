@@ -23,7 +23,12 @@ export const columns: ColumnDef<CycleResponse>[] = [
   },
   {
     accessorKey: 'is_harvested',
-    header: 'Status'
+    header: 'Status',
+    cell: ({ row }) => {
+      const status = row.getValue('is_harvested') as CycleResponse['is_harvested'];
+
+      return <p>{status ? 'Harvested' : 'Ongoing'}</p>;
+    }
   },
   {
     accessorKey: 'purchased_date',

@@ -18,11 +18,11 @@ export const ModalDialog: FC<ModalDialogProps> = ({
   ...props
 }) => {
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={setOpen} modal={open}>
       <DialogContent
         onEscapeKeyDown={(e) => e.preventDefault()}
         onInteractOutside={(e) => e.preventDefault()}
-        className={cn('sm:top-[20%] top-[30%', className)}
+        className={cn('sm:top-[20%] top-[30%]', className)}
         {...props}
       >
         <DialogHeader>

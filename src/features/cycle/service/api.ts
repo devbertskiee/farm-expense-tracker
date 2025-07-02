@@ -46,10 +46,15 @@ const updateCycle = async (cycle: CycleFormSchema & { id: string }) => {
   return data;
 };
 
+const deleteCycle = async (cycleId: string) => {
+  return await DB.from('cycle').delete().eq('id', cycleId);
+};
+
 export {
   fetchCycles,
   addNewCycle,
   updateCycle,
+  deleteCycle,
   type Cycle,
   type CycleResponse,
   type CycleFormProps

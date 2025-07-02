@@ -21,10 +21,10 @@ export const DataTable = <TData, Tvalue>({ columns, data }: DataTableProps<TData
   });
 
   return (
-    <div>
-      <Table>
+    <div className='my-4'>
+      <Table className='border-1'>
         {/* generate the header  */}
-        <TableHeader>
+        <TableHeader className='bg-background'>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
@@ -41,7 +41,7 @@ export const DataTable = <TData, Tvalue>({ columns, data }: DataTableProps<TData
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+              <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className=''>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

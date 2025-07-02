@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { addNewCycle, CycleResponse, updateCycle } from '@/features/cycle/service/api';
+import { addNewCycle, CycleResponse, deleteCycle, updateCycle } from '@/features/cycle/service/api';
 import { cycleQueryOptions } from '@/features/cycle/service/queries';
 import { CycleFormSchema } from '../cycleFormSchema';
 
@@ -84,4 +84,18 @@ const useUpdateCycleMutation = () => {
   });
 };
 
-export { useAddNewCycleMutation, useUpdateCycleMutation };
+const useDeleteCycleMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (cycleId: string) => deleteCycle(cycleId),
+    meta: {
+      successMessage: 'Cycle deleted!'
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: cycleQueryOptions.queryKey });
+    }
+  });
+};
+
+export { useAddNewCycleMutation, useUpdateCycleMutation, useDeleteCycleMutation };

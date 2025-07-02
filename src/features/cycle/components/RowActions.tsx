@@ -7,12 +7,14 @@ import {
   DropdownMenuTrigger
 } from '@/shared/components/ui';
 import { Row } from '@tanstack/react-table';
-import { MoreVertical, PenBoxIcon } from 'lucide-react';
+import { MoreVertical, PenBoxIcon, Trash2Icon } from 'lucide-react';
 
 import { CycleResponse } from '@/features/cycle/service/api';
 import { CycleFormContainer } from '../CycleFormContainer';
 import { ModalDialog } from '@/shared/components/ModalDialog';
 import { useBoolean } from 'usehooks-ts';
+import { ConfirmationDialog } from '@/shared/components/ConfirmationDialog';
+import { CycleFormDelete } from '../CycleFormDelete';
 
 interface RowActionsProps<TData> {
   row: Row<TData>;
@@ -20,14 +22,27 @@ interface RowActionsProps<TData> {
 
 export const RowActions = <TData,>({ row }: RowActionsProps<TData>) => {
   const cycle = row.original as CycleResponse;
-  const { value: open, setValue: setOpen } = useBoolean(false);
+  const { value: openEditModal, setValue: setOpenEditModal } = useBoolean(false);
+  const { value: openDeleteConfirmation, setValue: setOpenDeleteConfirmation } = useBoolean(false);
 
   return (
     <>
-      <ModalDialog open={open} setOpen={setOpen} headerTitle='Edit Cycle'>
-        <CycleFormContainer open={open} setOpen={setOpen} cycle={cycle} />
+      <ModalDialog open={openEditModal} setOpen={setOpenEditModal} headerTitle='Edit Cycle'>
+        <CycleFormContainer open={openEditModal} setOpen={setOpenEditModal} cycle={cycle} />
       </ModalDialog>
-      <DropdownMenu>
+      <ConfirmationDialog
+        open={openDeleteConfirmation}
+        setOpen={setOpenDeleteConfirmation}
+        headerTitle='Delete this cycle?'
+        description='This action cannot be reverted. Proceed?'
+      >
+        <CycleFormDelete
+          isOpen={openDeleteConfirmation}
+          setIsOpen={setOpenDeleteConfirmation}
+          cycle={cycle}
+        />
+      </ConfirmationDialog>
+      <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button variant='ghost' className='flex h-8 w-8 p-0 data-[state=open]:bg-muted'>
             <MoreVertical />
@@ -35,18 +50,29 @@ export const RowActions = <TData,>({ row }: RowActionsProps<TData>) => {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align='end' className='w-[160px]'>
-          <DropdownMenuItem>
+          <DropdownMenuItem className='h-8 p-0'>
             <Button
-              onClick={() => setOpen(true)}
+              onClick={() => setOpenEditModal(true)}
               variant='ghost'
-              className='flex items-center justify-start w-full'
+              className='flex items-center  justify-start w-full'
             >
               <PenBoxIcon />
               Edit
             </Button>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>Delete</DropdownMenuItem>
+          <DropdownMenuItem className='h-8 p-0'>
+            <Button
+              onClick={(e) => {
+                setOpenDeleteConfirmation(true);
+              }}
+              variant='ghost'
+              className='flex items-center justify-start w-full'
+            >
+              <Trash2Icon />
+              Delete
+            </Button>
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </>
