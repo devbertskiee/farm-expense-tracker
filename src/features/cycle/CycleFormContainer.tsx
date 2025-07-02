@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CycleForm } from '@/features/cycle/components/CycleForm';
 import { useAddNewCycleMutation, useUpdateCycleMutation } from '@/features/cycle/service/mutation';
 import { CycleResponse } from '@/features/cycle/service/api';
+import { useStore } from '@/store/useStore';
 
 type CycleFormContainerProps = {
   cycle?: CycleResponse;
@@ -16,6 +17,8 @@ export const CycleFormContainer: FC<CycleFormContainerProps> = ({ cycle, setOpen
   const isEditing = !!cycle;
   const addNewCycleMutation = useAddNewCycleMutation();
   const updateCycleMutation = useUpdateCycleMutation();
+  const allUsers = useStore.use.usersList();
+  const currentUser = useStore.use.currentUser();
 
   const newFormCycle = useForm<CycleFormSchema>({
     resolver: zodResolver(cycleFormSchema),
@@ -29,7 +32,10 @@ export const CycleFormContainer: FC<CycleFormContainerProps> = ({ cycle, setOpen
           owner_id: cycle.owner_id,
           purchased_date: new Date(cycle.purchased_date!)
         }
-      : defaultValues
+      : {
+          ...defaultValues,
+          owner_id: allUsers.find((user) => user.id === currentUser?.id)?.id
+        }
   });
 
   const handleFormCloseReset = () => {

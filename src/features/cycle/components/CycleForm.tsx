@@ -153,11 +153,7 @@ export const CycleForm: FC<CycleFormProps> = ({ form, onSubmit, isEditing }) => 
             render={({ field }) => (
               <FormItem className='w-full'>
                 <FormLabel htmlFor={field.name}>Owner</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                  disabled={isSubmitting}
-                >
+                <Select onValueChange={field.onChange} defaultValue={field.value} disabled>
                   <FormControl>
                     <SelectTrigger className='w-full'>
                       <SelectValue placeholder='Select owner' />

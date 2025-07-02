@@ -53,7 +53,11 @@ export const CycleFormDelete: FC<CycleFormDeleteProps> = ({ isOpen, setIsOpen, c
       <form onSubmit={deleteFormCycle.handleSubmit(onDeleteCycleSubmit)}>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>Cancel</AlertDialogCancel>
-          <AlertDialogAction disabled={isSubmitting} type='submit'>
+          <AlertDialogAction
+            className='bg-red-500 text-white'
+            disabled={isSubmitting}
+            type='submit'
+          >
             Proceed
           </AlertDialogAction>
         </AlertDialogFooter>

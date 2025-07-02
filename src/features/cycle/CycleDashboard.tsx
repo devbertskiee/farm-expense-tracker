@@ -6,6 +6,7 @@ import { columns } from '@/features/cycle/components/Column';
 import { CycleFormContainer } from '@/features/cycle/CycleFormContainer';
 import { useBoolean } from 'usehooks-ts';
 import { useStore } from '@/store/useStore';
+import { PlusIcon } from 'lucide-react';
 
 export const CycleDashboard = () => {
   const currentUser = useStore.use.currentUser()!;
@@ -25,8 +26,9 @@ export const CycleDashboard = () => {
       <ModalDialog open={open} setOpen={setOpen} headerTitle='New Cycle'>
         <CycleFormContainer open={open} setOpen={setOpen} />
       </ModalDialog>
-      <div className='container mx-auto py-10'>
-        <Button onClick={() => setOpen(true)} variant='outline'>
+      <div className='container flex mx-auto flex-col py-10'>
+        <Button className='ml-auto' onClick={() => setOpen(true)} variant='outline'>
+          <PlusIcon className='text-accent-foreground' />
           New Cycle
         </Button>
         <DataTable columns={columns} data={cyclesQuery.data || []} />

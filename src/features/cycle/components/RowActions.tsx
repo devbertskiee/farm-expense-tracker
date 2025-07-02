@@ -45,7 +45,7 @@ export const RowActions = <TData,>({ row }: RowActionsProps<TData>) => {
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button variant='ghost' className='flex h-8 w-8 p-0 data-[state=open]:bg-muted'>
-            <MoreVertical />
+            <MoreVertical className='text-accent-foreground' />
             <span className='sr-only'>Open Menu</span>
           </Button>
         </DropdownMenuTrigger>
@@ -56,20 +56,18 @@ export const RowActions = <TData,>({ row }: RowActionsProps<TData>) => {
               variant='ghost'
               className='flex items-center  justify-start w-full'
             >
-              <PenBoxIcon />
+              <PenBoxIcon className='text-accent-foreground' />
               Edit
             </Button>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem className='h-8 p-0'>
             <Button
-              onClick={(e) => {
-                setOpenDeleteConfirmation(true);
-              }}
+              onClick={() => setOpenDeleteConfirmation(true)}
               variant='ghost'
               className='flex items-center justify-start w-full'
             >
-              <Trash2Icon />
+              <Trash2Icon className='text-red-500' />
               Delete
             </Button>
           </DropdownMenuItem>

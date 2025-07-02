@@ -22,7 +22,7 @@ export const DataTable = <TData, Tvalue>({ columns, data }: DataTableProps<TData
 
   return (
     <div className='my-4'>
-      <Table className='border-1'>
+      <Table className='border-1 text-muted-foreground'>
         {/* generate the header  */}
         <TableHeader className='bg-background'>
           {table.getHeaderGroups().map((headerGroup) => (
