@@ -21,7 +21,7 @@ const CycleFormDeleteSchema = z.object({
   cycleId: z.string()
 });
 
-export const CycleFormDelete: FC<CycleFormDeleteProps> = ({ isOpen, setIsOpen, cycle }) => {
+export const CycleFormDelete: FC<CycleFormDeleteProps> = ({ setIsOpen, cycle }) => {
   const deleteCycleMutation = useDeleteCycleMutation();
 
   const deleteFormCycle = useForm<z.infer<typeof CycleFormDeleteSchema>>({
@@ -41,7 +41,7 @@ export const CycleFormDelete: FC<CycleFormDeleteProps> = ({ isOpen, setIsOpen, c
   ) => {
     deleteCycleMutation.mutate(data.cycleId, {
       onSuccess: () => {
-        setIsOpen(!isOpen);
+        setIsOpen(false);
         deleteFormCycle.reset();
       },
       onError: () => setIsOpen(true)

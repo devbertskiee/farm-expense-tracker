@@ -39,8 +39,8 @@ export const CycleFormContainer: FC<CycleFormContainerProps> = ({ cycle, setOpen
   });
 
   const handleFormCloseReset = () => {
-    newFormCycle.reset();
     setOpen(false);
+    newFormCycle.reset();
   };
 
   const onSubmit: SubmitHandler<CycleFormSchema> = async (data) => {
