@@ -1,6 +1,5 @@
 import { fetchAllUsers } from '@/shared/db/query/authQuery';
 import { DB } from '@/shared/db/supabase-client';
-import { sleep } from '@/shared/lib/utils';
 import { useStore } from '@/store/useStore';
 import { useEffect } from 'react';
 
@@ -24,7 +23,7 @@ export const useInitializeAuth = () => {
       } = await DB.auth.getUser();
 
       //fake delay
-      await sleep(1000);
+      // await sleep(1000);
       setUsersList(allUsers);
       setSession(session);
       setCurrentUser(user);

@@ -11,10 +11,11 @@ import {
   SidebarMenuItem,
   SidebarRail
 } from '@/shared/components/ui';
-import { siteConfig } from '@/config';
+
 import NavMain from '@/shared/components/sidebar/NavMain';
 import { NavUser } from '@/shared/components/sidebar/NavUser';
 import { PATH } from '@/shared/lib/path';
+import { appConfig } from '@/config/app.config';
 
 const navItems = [
   {
@@ -29,6 +30,8 @@ const navItems = [
   }
 ];
 
+const { name, icon: Icon } = appConfig;
+
 export const AppSidebar: FC<ComponentPropsWithRef<typeof Sidebar>> = ({ ...props }) => {
   return (
     <Sidebar collapsible='icon' {...props}>
@@ -38,10 +41,10 @@ export const AppSidebar: FC<ComponentPropsWithRef<typeof Sidebar>> = ({ ...props
             <SidebarMenuButton size='lg' asChild>
               <Link to={PATH.toDashboard()}>
                 <div className='flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground'>
-                  {siteConfig.icon && <siteConfig.icon className='size-4' />}
+                  {Icon && <Icon className='size-4' />}
                 </div>
                 <div className='flex flex-col gap-0.5 leading-none'>
-                  <span className='font-semibold'>{siteConfig.appName}</span>
+                  <span className='font-semibold'>{name}</span>
                 </div>
               </Link>
             </SidebarMenuButton>

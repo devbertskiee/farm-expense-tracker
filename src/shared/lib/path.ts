@@ -1,6 +1,6 @@
 const ERROR_PATH = '/error';
 const LOGIN_PATH = '/auth';
-const CYCLES_PATH = '/cycles';
+const CYCLES_PATH = '/cycle';
 
 const authPath = {
   toLogin: () => `${LOGIN_PATH}/login`
@@ -11,11 +11,11 @@ const errorRoute = {
 };
 
 const cycleRoute = {
-  toCycleDashboard: () => `${CYCLES_PATH}`
+  toCycleDashboard: () => `${CYCLES_PATH}/list`
 };
 
 export const PATH = {
-  toDashboard: () => '/',
+  toDashboard: () => '/home',
   ...cycleRoute,
   ...authPath,
   ...errorRoute

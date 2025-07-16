@@ -8,7 +8,7 @@ import { useBoolean } from 'usehooks-ts';
 import { useStore } from '@/store/useStore';
 import { PlusIcon } from 'lucide-react';
 
-export const CycleDashboard = () => {
+const CycleDashboard = () => {
   const currentUser = useStore.use.currentUser()!;
   const { value: open, setValue: setOpen } = useBoolean(false);
   const cyclesQuery = useCyclesByUserQuery(currentUser.id);
@@ -36,3 +36,5 @@ export const CycleDashboard = () => {
     </>
   );
 };
+
+export default CycleDashboard;

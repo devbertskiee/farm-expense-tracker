@@ -1,15 +1,11 @@
-import {
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogFooter
-} from '@/shared/components/ui/alert-dialog';
+import { AlertDialogCancel, AlertDialogFooter } from '@/shared/components/ui/alert-dialog';
 import { Dispatch, FC, SetStateAction } from 'react';
 import { CycleResponse } from './service/api';
 import { z } from 'zod';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useDeleteCycleMutation } from './service/mutation';
-import { Form } from '@/shared/components/ui';
+import { Button, Form } from '@/shared/components/ui';
 
 type CycleFormDeleteProps = {
   isOpen: boolean;
@@ -53,13 +49,13 @@ export const CycleFormDelete: FC<CycleFormDeleteProps> = ({ setIsOpen, cycle }) 
       <form onSubmit={deleteFormCycle.handleSubmit(onDeleteCycleSubmit)}>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>Cancel</AlertDialogCancel>
-          <AlertDialogAction
-            className='bg-red-500 text-white'
+          <Button
+            className='bg-red-500 hover:bg-red-500/90 text-white  transition-all'
             disabled={isSubmitting}
             type='submit'
           >
             Proceed
-          </AlertDialogAction>
+          </Button>
         </AlertDialogFooter>
       </form>
     </Form>

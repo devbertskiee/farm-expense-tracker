@@ -10,7 +10,7 @@ export interface FormData {
   password: string;
 }
 
-export const LoginPage = () => {
+const LoginPage = () => {
   const authenticate = useStore.use.authenticate();
   const loginForm = useForm<LoginFormSchema>({
     mode: 'onSubmit',
@@ -25,3 +25,5 @@ export const LoginPage = () => {
 
   return <LoginForm form={loginForm} onSubmit={onSubmit} />;
 };
+
+export default LoginPage;
