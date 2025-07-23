@@ -1,6 +1,6 @@
-import { ComponentPropsWithoutRef, FC } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui';
 import { cn } from '@/shared/lib/utils';
+import { ComponentPropsWithoutRef, FC } from 'react';
 
 type ProfileImageProps = {
   src: string;

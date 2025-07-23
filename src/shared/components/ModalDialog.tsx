@@ -1,6 +1,6 @@
-import { ComponentPropsWithoutRef, Dispatch, FC, ReactNode, SetStateAction } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/shared/components/ui';
 import { cn } from '@/shared/lib/utils';
+import { ComponentPropsWithoutRef, Dispatch, FC, ReactNode, SetStateAction } from 'react';
 
 type ModalDialogProps = ComponentPropsWithoutRef<'div'> & {
   open: boolean;

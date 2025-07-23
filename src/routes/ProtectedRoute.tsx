@@ -1,14 +1,12 @@
 import { appConfig } from '@/config/app.config';
 import { REDIRECTED_URL } from '@/constants/app.constants';
-import { useStore } from '@/store/useStore';
+import useAuth from '@/shared/hooks/use-auth';
 import { Navigate, Outlet, useLocation } from 'react-router';
 
 const ProtectedRoute = () => {
   const location = useLocation();
-  const isAuthenticated = useStore.use.isAuthenticated();
+  const { isAuthenticated } = useAuth();
   const { unAuthenticatedEntryPath, authPath } = appConfig;
-
-  console.log(isAuthenticated);
 
   if (!isAuthenticated) {
     return (

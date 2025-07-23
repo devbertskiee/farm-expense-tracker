@@ -1,8 +1,8 @@
 import { Column, Table } from '@tanstack/react-table';
-import { HTMLAttributes } from 'react';
-import { Button } from './ui';
 import { ArrowUpDown } from 'lucide-react';
+import { HTMLAttributes } from 'react';
 import { cn } from '../lib/utils';
+import { Button } from './ui';
 
 interface DataTableSortedHeaderProps<TData, TValue> extends HTMLAttributes<HTMLButtonElement> {
   column: Column<TData, TValue>;

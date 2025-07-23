@@ -10,10 +10,10 @@ import { Row } from '@tanstack/react-table';
 import { MoreVertical, PenBoxIcon, Trash2Icon } from 'lucide-react';
 
 import { CycleResponse } from '@/features/cycle/service/api';
-import { CycleFormContainer } from '../CycleFormContainer';
+import { ConfirmationDialog } from '@/shared/components/ConfirmationDialog';
 import { ModalDialog } from '@/shared/components/ModalDialog';
 import { useBoolean } from 'usehooks-ts';
-import { ConfirmationDialog } from '@/shared/components/ConfirmationDialog';
+import { CycleFormContainer } from '../CycleFormContainer';
 import { CycleFormDelete } from '../CycleFormDelete';
 
 interface RowActionsProps<TData> {

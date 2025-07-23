@@ -1,6 +1,6 @@
-import { FC, PropsWithChildren } from 'react';
 import { matchQuery, MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { FC, PropsWithChildren } from 'react';
 import { toast } from 'sonner';
 
 const mutationCache = new MutationCache({

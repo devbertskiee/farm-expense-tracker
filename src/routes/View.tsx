@@ -1,15 +1,17 @@
-import { Suspense } from 'react';
 import { appConfig } from '@/config/app.config';
-import { Navigate, Route, Routes } from 'react-router';
-import ProtectedRoute from './ProtectedRoute';
 import { protectedRoutes, publicRoutes } from '@/config/route.config';
-import AuthorityGuard from './AuthorityGuard';
-import AppRoute from './AppRoute';
 import NotFoundPage from '@/shared/components/NotFound';
+import { useAppStore } from '@/store/useStore';
+import { Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router';
+import AppRoute from './AppRoute';
+import AuthorityGuard from './AuthorityGuard';
+import ProtectedRoute from './ProtectedRoute';
 import PublicRoute from './PublicRoute';
 
 const AllRoutes = () => {
   const { authenticatedEntryPath, rootPath } = appConfig;
+  const currentUser = useAppStore.use.currentUser();
   return (
     <Routes>
       {/* Protected */}
@@ -21,7 +23,10 @@ const AllRoutes = () => {
             key={route.key + index}
             path={route.path}
             element={
-              <AuthorityGuard userAuthority={['admin']} authority={route.authority}>
+              <AuthorityGuard
+                userAuthority={currentUser?.authority || []}
+                authority={route.authority}
+              >
                 <AppRoute component={route.element} {...route.meta} />
               </AuthorityGuard>
             }

@@ -1,13 +1,8 @@
-import { FC } from 'react';
-import { cn } from '@/shared/lib/utils';
-import { format } from 'date-fns';
-import { CalendarIcon } from 'lucide-react';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { CycleFormSchema } from '../cycleFormSchema';
-import { useStore } from '@/store/useStore';
 import {
   Button,
   Calendar,
+  DialogClose,
+  DialogFooter,
   Form,
   FormControl,
   FormField,
@@ -18,14 +13,19 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-  DialogClose,
-  DialogFooter,
   Select,
-  SelectItem,
   SelectContent,
+  SelectItem,
   SelectTrigger,
   SelectValue
 } from '@/shared/components/ui';
+import { cn } from '@/shared/lib/utils';
+import { useAppStore } from '@/store/useStore';
+import { format } from 'date-fns';
+import { CalendarIcon } from 'lucide-react';
+import { FC } from 'react';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { CycleFormSchema } from '../cycleFormSchema';
 
 type CycleFormProps = {
   form: ReturnType<typeof useForm<CycleFormSchema>>;
@@ -39,7 +39,7 @@ export const CycleForm: FC<CycleFormProps> = ({ form, onSubmit, isEditing }) => 
     formState: { isSubmitting, isDirty }
   } = form;
 
-  const allUsers = useStore.use.usersList();
+  const allUsers = useAppStore.use.users();
 
   return (
     <Form {...form}>

@@ -1,9 +1,9 @@
-import { useStore } from '@/store/useStore';
-import { ProfileImage } from './ProfileImage';
+import { useAppStore } from '@/store/useStore';
 import { makeUppercaseLetter } from '../lib/utils';
+import { ProfileImage } from './ProfileImage';
 
 export const UserProfile = () => {
-  const currentUser = useStore.use.currentUser();
+  const currentUser = useAppStore.use.currentUser();
   const username = makeUppercaseLetter(currentUser?.email?.split('@')[0] || 'unknown');
   return (
     <>

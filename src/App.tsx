@@ -1,12 +1,9 @@
-import { BrowserRouter } from 'react-router';
 import { Toaster } from '@/shared/components/ui';
 import AppQueryClient from '@/shared/context/AppQueryClient';
 import Layout from '@/shared/layout/Layout';
-import { useInitializeAuth } from './features/auth/useInitializeAuth';
+import { BrowserRouter } from 'react-router';
 
 function App() {
-  //session
-  useInitializeAuth();
   return (
     <BrowserRouter>
       <AppQueryClient>

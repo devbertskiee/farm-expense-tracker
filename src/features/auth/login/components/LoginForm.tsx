@@ -1,27 +1,27 @@
-import { FC } from 'react';
+import { ProfileImage } from '@/shared/components/ProfileImage';
 import {
+  Button,
   Card,
+  CardContent,
   CardHeader,
   CardTitle,
-  CardContent,
   Form,
+  FormControl,
   FormField,
   FormItem,
   FormLabel,
+  FormMessage,
+  Input,
   Select,
-  FormControl,
-  SelectTrigger,
-  SelectValue,
   SelectContent,
   SelectItem,
-  FormMessage,
-  Button,
-  Input
+  SelectTrigger,
+  SelectValue
 } from '@/shared/components/ui';
-import { ProfileImage } from '@/shared/components/ProfileImage';
+import { useAppStore } from '@/store/useStore';
+import { FC } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { LoginFormSchema } from '../loginFormSchema';
-import { useStore } from '@/store/useStore';
 
 type LoginFormProps = {
   form: ReturnType<typeof useForm<LoginFormSchema>>;
@@ -34,7 +34,7 @@ export const LoginForm: FC<LoginFormProps> = ({ form, onSubmit }) => {
     formState: { isSubmitting }
   } = form;
 
-  const allUsers = useStore.use.usersList();
+  const allUsers = useAppStore.use.users();
 
   return (
     <div className='flex min-h-svh w-full items-center justify-center p-6 md:p-10'>

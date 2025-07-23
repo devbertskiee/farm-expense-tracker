@@ -11,12 +11,12 @@ import {
   DropdownMenuTrigger
 } from '@/shared/components/ui';
 import { ChevronsUpDown, LogOut } from 'lucide-react';
-import { useStore } from '@/store/useStore';
 import { UserProfile } from '../UserProfile';
+import useAuth from '@/shared/hooks/use-auth';
 
 export const NavUser = () => {
   const isMobile = useSidebar();
-  const logout = useStore.use.logout();
+  const { signOut } = useAuth();
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -42,7 +42,7 @@ export const NavUser = () => {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => logout()}>
+            <DropdownMenuItem onClick={() => signOut()}>
               <LogOut />
               Logout
             </DropdownMenuItem>

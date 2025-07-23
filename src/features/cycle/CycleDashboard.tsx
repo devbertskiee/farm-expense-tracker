@@ -1,15 +1,15 @@
+import { columns } from '@/features/cycle/components/Column';
+import { CycleFormContainer } from '@/features/cycle/CycleFormContainer';
+import { useCyclesByUserQuery } from '@/features/cycle/service/queries';
 import { DataTable } from '@/shared/components/DataTable';
 import { ModalDialog } from '@/shared/components/ModalDialog';
 import { Button } from '@/shared/components/ui';
-import { useCyclesByUserQuery } from '@/features/cycle/service/queries';
-import { columns } from '@/features/cycle/components/Column';
-import { CycleFormContainer } from '@/features/cycle/CycleFormContainer';
-import { useBoolean } from 'usehooks-ts';
-import { useStore } from '@/store/useStore';
+import { useAppStore } from '@/store/useStore';
 import { PlusIcon } from 'lucide-react';
+import { useBoolean } from 'usehooks-ts';
 
 const CycleDashboard = () => {
-  const currentUser = useStore.use.currentUser()!;
+  const currentUser = useAppStore.use.currentUser()!;
   const { value: open, setValue: setOpen } = useBoolean(false);
   const cyclesQuery = useCyclesByUserQuery(currentUser.id);
 

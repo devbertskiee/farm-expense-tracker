@@ -1,4 +1,3 @@
-const ERROR_PATH = '/error';
 const LOGIN_PATH = '/auth';
 const CYCLES_PATH = '/cycle';
 
@@ -7,7 +6,7 @@ const authPath = {
 };
 
 const errorRoute = {
-  to404: () => `${ERROR_PATH}/404`
+  toNotFound: () => '/not-found'
 };
 
 const cycleRoute = {

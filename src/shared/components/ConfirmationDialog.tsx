@@ -1,4 +1,5 @@
-import { ComponentPropsWithoutRef, Dispatch, FC, ReactNode, SetStateAction } from 'react';
+import { Dispatch, FC, ReactNode, SetStateAction } from 'react';
+import { cn } from '../lib/utils';
 import {
   AlertDialog,
   AlertDialogContent,
@@ -6,7 +7,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle
 } from './ui/alert-dialog';
-import { cn } from '../lib/utils';
 
 type ConfirmationDialogProps = {
   open: boolean;

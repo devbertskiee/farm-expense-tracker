@@ -12,4 +12,4 @@ const defaultValues: LoginFormSchema = {
   password: ''
 };
 
-export { loginFormSchema, defaultValues, type LoginFormSchema };
+export { defaultValues, loginFormSchema, type LoginFormSchema };

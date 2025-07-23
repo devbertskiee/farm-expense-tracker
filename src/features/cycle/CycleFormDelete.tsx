@@ -1,11 +1,11 @@
-import { AlertDialogCancel, AlertDialogFooter } from '@/shared/components/ui/alert-dialog';
-import { Dispatch, FC, SetStateAction } from 'react';
-import { CycleResponse } from './service/api';
-import { z } from 'zod';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useDeleteCycleMutation } from './service/mutation';
 import { Button, Form } from '@/shared/components/ui';
+import { AlertDialogCancel, AlertDialogFooter } from '@/shared/components/ui/alert-dialog';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Dispatch, FC, SetStateAction } from 'react';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { CycleResponse } from './service/api';
+import { useDeleteCycleMutation } from './service/mutation';
 
 type CycleFormDeleteProps = {
   isOpen: boolean;

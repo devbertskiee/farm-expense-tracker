@@ -51,11 +51,11 @@ const deleteCycle = async (cycleId: string) => {
 };
 
 export {
-  fetchCycles,
   addNewCycle,
-  updateCycle,
   deleteCycle,
+  fetchCycles,
+  updateCycle,
   type Cycle,
-  type CycleResponse,
-  type CycleFormProps
+  type CycleFormProps,
+  type CycleResponse
 };

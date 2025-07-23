@@ -1,4 +1,12 @@
 import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from '@/shared/components/ui/table';
+import {
   ColumnDef,
   flexRender,
   getCoreRowModel,
@@ -8,17 +16,9 @@ import {
   SortingState,
   useReactTable
 } from '@tanstack/react-table';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow
-} from '@/shared/components/ui/table';
-import { Button } from './ui';
 import { useState } from 'react';
 import { cn } from '../lib/utils';
+import { Button } from './ui';
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];

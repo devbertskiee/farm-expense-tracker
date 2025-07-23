@@ -1,6 +1,6 @@
 import { AUTH_LAYOUT, MAIN_LAYOUT } from '@/constants/app.constants';
-import { useStore } from '@/store/useStore';
-import { lazy, Suspense, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useMemo } from 'react';
+import useAuth from '../hooks/use-auth';
 
 const layouts = {
   [MAIN_LAYOUT]: lazy(() => import('./MainLayout')),
@@ -8,7 +8,17 @@ const layouts = {
 };
 
 const Layout = () => {
-  const isAuthenticated = useStore.use.isAuthenticated();
+  const { fetchAllUsers, isAuthenticated, handleOnAuthStateChanged } = useAuth();
+
+  useEffect(() => {
+    // get all users during initial load
+    fetchAllUsers();
+
+    //listed to auth changes
+    const { data } = handleOnAuthStateChanged();
+
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   const AppLayout = useMemo(() => {
     if (isAuthenticated) {

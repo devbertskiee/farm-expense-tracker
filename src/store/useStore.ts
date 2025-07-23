@@ -1,11 +1,13 @@
 import { create } from 'zustand';
-import { AuthSlice, createAuthSlice } from './createAuthSlice';
+import { SessionSlice, createSessionSlice } from './auth/createSessionSlice';
+import { UserSlice, createUserSlice } from './auth/createUserSlice';
 import { createSelectors } from './createSelectors';
 
-const useStoreBase = create<AuthSlice>()((...a) => ({
-  ...createAuthSlice(...a)
+const useStoreBase = create<UserSlice & SessionSlice>()((...a) => ({
+  ...createUserSlice(...a),
+  ...createSessionSlice(...a)
 }));
 
-const useStore = createSelectors(useStoreBase);
+const useAppStore = createSelectors(useStoreBase);
 
-export { useStore };
+export { useAppStore };

@@ -1,9 +1,8 @@
-import { LoginForm } from './components/LoginForm';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { LoginFormSchema, defaultValues, loginFormSchema } from './loginFormSchema';
+import useAuth from '@/shared/hooks/use-auth';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useStore } from '@/store/useStore';
-import { sleep } from '@/shared/lib/utils';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { LoginForm } from './components/LoginForm';
+import { LoginFormSchema, defaultValues, loginFormSchema } from './loginFormSchema';
 
 export interface FormData {
   email: string;
@@ -11,16 +10,15 @@ export interface FormData {
 }
 
 const LoginPage = () => {
-  const authenticate = useStore.use.authenticate();
+  const { signIn } = useAuth();
   const loginForm = useForm<LoginFormSchema>({
     mode: 'onSubmit',
     defaultValues,
     resolver: zodResolver(loginFormSchema)
   });
 
-  const onSubmit: SubmitHandler<LoginFormSchema> = async (value) => {
-    await sleep(1000);
-    authenticate(value.email, value.password);
+  const onSubmit: SubmitHandler<LoginFormSchema> = async (values) => {
+    signIn(values);
   };
 
   return <LoginForm form={loginForm} onSubmit={onSubmit} />;

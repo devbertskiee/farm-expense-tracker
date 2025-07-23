@@ -1,5 +1,5 @@
-import { NotifyOnChangeProps, queryOptions, useQuery } from '@tanstack/react-query';
 import { CycleResponse, fetchCycles } from '@/features/cycle/service/api';
+import { NotifyOnChangeProps, queryOptions, useQuery } from '@tanstack/react-query';
 
 const cycleKeys = {
   all: ['cycles'] as const,
@@ -31,4 +31,4 @@ const useCyclesByUserQuery = (userId: string) => {
   return useCyclesQuery<CycleResponse[]>(filteredList, ['data']);
 };
 
-export { useCyclesByUserQuery, cycleKeys, cycleQueryOptions };
+export { cycleKeys, cycleQueryOptions, useCyclesByUserQuery };

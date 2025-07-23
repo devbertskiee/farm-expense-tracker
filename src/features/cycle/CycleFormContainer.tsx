@@ -1,11 +1,11 @@
+import { CycleForm } from '@/features/cycle/components/CycleForm';
+import { CycleResponse } from '@/features/cycle/service/api';
+import { useAddNewCycleMutation, useUpdateCycleMutation } from '@/features/cycle/service/mutation';
+import { useAppStore } from '@/store/useStore';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Dispatch, FC, SetStateAction } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { cycleFormSchema, CycleFormSchema, defaultValues } from './cycleFormSchema';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { CycleForm } from '@/features/cycle/components/CycleForm';
-import { useAddNewCycleMutation, useUpdateCycleMutation } from '@/features/cycle/service/mutation';
-import { CycleResponse } from '@/features/cycle/service/api';
-import { useStore } from '@/store/useStore';
 
 type CycleFormContainerProps = {
   cycle?: CycleResponse;
@@ -17,8 +17,8 @@ export const CycleFormContainer: FC<CycleFormContainerProps> = ({ cycle, setOpen
   const isEditing = !!cycle;
   const addNewCycleMutation = useAddNewCycleMutation();
   const updateCycleMutation = useUpdateCycleMutation();
-  const allUsers = useStore.use.usersList();
-  const currentUser = useStore.use.currentUser();
+  const allUsers = useAppStore.use.users();
+  const currentUser = useAppStore.use.currentUser();
 
   const newFormCycle = useForm<CycleFormSchema>({
     resolver: zodResolver(cycleFormSchema),
