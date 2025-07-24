@@ -28,7 +28,7 @@ interface DataTableProps<TData, TValue> {
 export const DataTable = <TData, TValue>({ columns, data }: DataTableProps<TData, TValue>) => {
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
-    pageSize: 20
+    pageSize: 10
   });
 
   const [sorting, setSorting] = useState<SortingState>([

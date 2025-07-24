@@ -2,11 +2,14 @@ import { columns } from '@/features/cycle/components/Column';
 import { CycleFormContainer } from '@/features/cycle/CycleFormContainer';
 import { useCyclesByUserQuery } from '@/features/cycle/service/queries';
 import { DataTable } from '@/shared/components/DataTable';
+import Loading from '@/shared/components/Loading';
 import { ModalDialog } from '@/shared/components/ModalDialog';
-import { Button } from '@/shared/components/ui';
+import PageContainer from '@/shared/components/PageContainer';
+import { Button, Separator } from '@/shared/components/ui';
 import { useAppStore } from '@/store/useStore';
 import { PlusIcon } from 'lucide-react';
 import { useBoolean } from 'usehooks-ts';
+import CycleStatistic from './components/CycleStatistic';
 
 const CycleDashboard = () => {
   const currentUser = useAppStore.use.currentUser()!;
@@ -14,7 +17,7 @@ const CycleDashboard = () => {
   const cyclesQuery = useCyclesByUserQuery(currentUser.id);
 
   if (cyclesQuery.isPending) {
-    return <p>Loading..</p>;
+    return <Loading loading={true} type='page' />;
   }
 
   if (cyclesQuery.isError) {
@@ -26,13 +29,15 @@ const CycleDashboard = () => {
       <ModalDialog open={open} setOpen={setOpen} headerTitle='New Cycle'>
         <CycleFormContainer open={open} setOpen={setOpen} />
       </ModalDialog>
-      <div className='container flex mx-auto flex-col py-10'>
+      <PageContainer>
+        <CycleStatistic cycles={cyclesQuery.data} />
+        <Separator className='my-3' />
         <Button className='ml-auto' onClick={() => setOpen(true)} variant='outline'>
           <PlusIcon className='text-accent-foreground' />
           New Cycle
         </Button>
         <DataTable columns={columns} data={cyclesQuery.data || []} />
-      </div>
+      </PageContainer>
     </>
   );
 };

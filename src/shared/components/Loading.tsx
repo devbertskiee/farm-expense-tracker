@@ -7,16 +7,24 @@ type LoadingProps = PropsWithChildren<{
   asElement?: ElementType;
   loading: boolean;
   spinnerClass?: string;
+  type: 'default' | 'page';
 }>;
 
 const Loading: FC<LoadingProps> = ({
   loading,
   children,
+  type = 'default',
   asElement: Component = 'div',
   classNames
 }) => {
   return loading ? (
-    <Component className={cn('flex items-center justify-center h-[100vh]', classNames)}>
+    <Component
+      className={cn(
+        'flex items-center justify-center',
+        type === 'default' ? 'h-[100vh]' : 'h-[80vh]',
+        classNames
+      )}
+    >
       <Spinner size='small' />
     </Component>
   ) : (

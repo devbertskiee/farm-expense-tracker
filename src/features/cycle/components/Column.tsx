@@ -2,6 +2,7 @@ import { CycleResponse } from '@/features/cycle/service/api';
 import { DataTableSortedHeader } from '@/shared/components/DataTableSortedHeader';
 import { Badge } from '@/shared/components/ui/badge';
 import { PATH } from '@/shared/lib/path';
+import { formatNumberToPeso } from '@/shared/lib/utils';
 import { ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { Calendar, CircleCheck, Loader, PiggyBank } from 'lucide-react';
@@ -40,10 +41,7 @@ export const columns: ColumnDef<CycleResponse>[] = [
     accessorKey: 'initial_capital',
     header: 'Starting Capital',
     cell: ({ row }) => {
-      const formatter = new Intl.NumberFormat('en-US', {
-        maximumFractionDigits: 2
-      });
-      const capital = formatter.format(Number(row.original.initial_capital));
+      const capital = formatNumberToPeso(Number(row.original.initial_capital));
 
       return <p>{`₱ ${capital}`}</p>;
     }

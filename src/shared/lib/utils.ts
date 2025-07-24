@@ -10,3 +10,24 @@ export const sleep = async (time: number = 500) => {
 };
 
 export const makeUppercaseLetter = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+
+export const formatNumberToPeso = (value: number) => {
+  const formatter = new Intl.NumberFormat('en-US', {
+    maximumFractionDigits: 2
+  });
+  const formatted = formatter.format(Number(value));
+
+  return formatted;
+};
+
+export const getTotalSumOf = <T extends object, K extends keyof T>(data: T[], key: K): number => {
+  return data.reduce((sum, currentItem) => {
+    const value = currentItem[key];
+
+    if (typeof value === 'number') {
+      return sum + value;
+    }
+
+    return sum;
+  }, 0);
+};
