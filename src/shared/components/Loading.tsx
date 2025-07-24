@@ -7,7 +7,7 @@ type LoadingProps = PropsWithChildren<{
   asElement?: ElementType;
   loading: boolean;
   spinnerClass?: string;
-  type: 'default' | 'page';
+  type?: 'default' | 'page';
 }>;
 
 const Loading: FC<LoadingProps> = ({
