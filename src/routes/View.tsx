@@ -1,5 +1,6 @@
 import { appConfig } from '@/config/app.config';
 import { protectedRoutes, publicRoutes } from '@/config/route.config';
+import Loading from '@/shared/components/Loading';
 import NotFoundPage from '@/shared/components/NotFound';
 import { useAppStore } from '@/store/useStore';
 import { Suspense } from 'react';
@@ -52,7 +53,7 @@ const AllRoutes = () => {
 
 const View = () => {
   return (
-    <Suspense fallback={<div>Please Wait from View...</div>}>
+    <Suspense fallback={<Loading loading={true} />}>
       <AllRoutes />
     </Suspense>
   );

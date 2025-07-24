@@ -1,5 +1,6 @@
 import { AUTH_LAYOUT, MAIN_LAYOUT } from '@/constants/app.constants';
 import { lazy, Suspense, useEffect, useMemo } from 'react';
+import Loading from '../components/Loading';
 import useAuth from '../hooks/use-auth';
 
 const layouts = {
@@ -28,7 +29,7 @@ const Layout = () => {
   }, [isAuthenticated]);
 
   return (
-    <Suspense fallback={<div>Please wait...</div>}>
+    <Suspense fallback={<Loading loading={true} />}>
       <AppLayout />
     </Suspense>
   );
