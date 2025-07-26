@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "shadcn": "pnpx shadcn@latest add",
     "supabase-start": "pnpx supabase start --ignore-health-check -x imgproxy",
-    "supabase-push": "pnpx supabase db push --include-seed",
+    "supabase-push": "pnpx supabase db push",
     "supabase-link": "pnpx supabase link",
     "supabase-dump": "pnpx supabase db dump --local --data-only -s public,auth -f supabase/seed.sql",
     "supabase-stop": "pnpx supabase stop",
