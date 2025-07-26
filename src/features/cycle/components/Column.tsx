@@ -16,8 +16,9 @@ export const columns: ColumnDef<CycleResponse>[] = [
       <DataTableSortedHeader column={column} table={table} headerTitle='Cycle' />
     ),
     cell: ({ row }) => {
+      const cycleId = row.original.id || '';
       return (
-        <Link className='group ' to={PATH.toDashboard()}>
+        <Link className='group ' to={PATH.toCycleExpense(cycleId)}>
           <p className='flex items-center group-hover:underline group-hover:text-red'>
             <PiggyBank className='text-accent-foreground size-8 px-1.5' />
             <span className='text-white group-hover:text-accent-foreground'>

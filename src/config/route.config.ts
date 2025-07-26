@@ -25,7 +25,13 @@ const protectedRoutes: Routes = [
     path: '/cycle/list',
     element: lazy(() => import('@/features/cycle/CycleDashboard')),
     authority: ['admin']
+  },
+  {
+    key: 'cycleExpense',
+    path: '/cycle/:cycleId/expense',
+    element: lazy(() => import('@/features/expense/ExpenseDashboard')),
+    authority: ['admin']
   }
 ];
 
-export { publicRoutes, protectedRoutes };
+export { protectedRoutes, publicRoutes };

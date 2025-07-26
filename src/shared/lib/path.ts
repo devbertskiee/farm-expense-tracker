@@ -13,9 +13,14 @@ const cycleRoute = {
   toCycleDashboard: () => `${CYCLES_PATH}/list`
 };
 
+const expenseRoute = {
+  toCycleExpense: (cycleId: string) => `${CYCLES_PATH}/${cycleId}/expense`
+};
+
 export const PATH = {
   toDashboard: () => '/home',
   ...cycleRoute,
+  ...expenseRoute,
   ...authPath,
   ...errorRoute
 };
