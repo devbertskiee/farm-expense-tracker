@@ -5,13 +5,13 @@ import { CycleFormSchema } from '../cycleFormSchema';
 
 const useAddNewCycleMutation = () => {
   const queryClient = useQueryClient();
+  const queryKey = cycleQueryOptions.queryKey;
   return useMutation({
     mutationFn: (data: CycleFormSchema) => addNewCycle(data),
     meta: {
       successMessage: 'New Cycle added successfully!'
     },
     onMutate: async (newCycle) => {
-      const queryKey = cycleQueryOptions.queryKey;
       await queryClient.cancelQueries({ queryKey });
 
       const previousData = queryClient.getQueryData(queryKey);
@@ -31,10 +31,10 @@ const useAddNewCycleMutation = () => {
       return { previousData };
     },
     onError: (_, __, ctx) => {
-      queryClient.setQueryData(cycleQueryOptions.queryKey, ctx?.previousData);
+      queryClient.setQueryData(queryKey, ctx?.previousData);
     },
     onSettled: async () => {
-      return await queryClient.invalidateQueries({ queryKey: cycleQueryOptions.queryKey });
+      return await queryClient.invalidateQueries({ queryKey });
     }
   });
 };

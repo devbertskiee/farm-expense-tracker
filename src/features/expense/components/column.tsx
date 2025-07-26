@@ -6,6 +6,7 @@ import { format } from 'date-fns';
 import { Calendar, Ham, PiggyBank, Pill, Star } from 'lucide-react';
 import { ReactNode } from 'react';
 import { ExpenseTable } from '../service/api';
+import { ExpenseRowActions } from './ExpenseRowActions';
 
 export const expenseColumn: ColumnDef<ExpenseTable>[] = [
   {
@@ -91,5 +92,9 @@ export const expenseColumn: ColumnDef<ExpenseTable>[] = [
     accessorKey: 'remarks',
     header: 'Remarks',
     cell: ({ row }) => <p>{row.original.remarks}</p>
+  },
+  {
+    id: 'actions',
+    cell: ({ row }) => <ExpenseRowActions row={row} />
   }
 ];

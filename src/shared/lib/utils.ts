@@ -31,3 +31,16 @@ export const getTotalSumOf = <T extends object, K extends keyof T>(data: T[], ke
     return sum;
   }, 0);
 };
+
+export const filterDataBy = <T extends object, K extends keyof T>(
+  data: T[],
+  key: K,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  val: any
+): T[] => {
+  if (typeof val === 'string' || typeof val === 'number') {
+    return data.filter((currentVal) => currentVal[key] === val);
+  }
+
+  return [];
+};

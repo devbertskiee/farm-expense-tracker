@@ -19,7 +19,7 @@ const CycleStatistic: FC<CycleStatisticProps> = ({ className, cycles }) => {
       value: cycles.length.toString()
     },
     {
-      id: 'itotalInitialCapital',
+      id: 'totalInitialCapital',
       title: 'Total Initial Capital',
       value: `₱ ${formatNumberToPeso(totalInitialCapital)}`
     },
@@ -32,7 +32,7 @@ const CycleStatistic: FC<CycleStatisticProps> = ({ className, cycles }) => {
 
   return (
     cycles.length > 0 && (
-      <div className={cn('grid grid-cols-1 px-2 lg:px-0 lg:grid-cols-3 gap-3', className)}>
+      <div className={cn('grid grid-cols-1 lg:px-0 lg:grid-cols-3 gap-3', className)}>
         {cycleStatistics.map((stat) => (
           <CardStatistic key={stat.id} statistic={stat} />
         ))}

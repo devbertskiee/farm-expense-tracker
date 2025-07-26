@@ -7,7 +7,7 @@ import { ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { Calendar, CircleCheck, Loader, PiggyBank } from 'lucide-react';
 import { Link } from 'react-router';
-import { RowActions } from './RowActions';
+import { CycleRowActions } from './CycleRowActions';
 
 export const columns: ColumnDef<CycleResponse>[] = [
   {
@@ -92,6 +92,6 @@ export const columns: ColumnDef<CycleResponse>[] = [
   },
   {
     id: 'actions',
-    cell: ({ row }) => <RowActions row={row} />
+    cell: ({ row }) => <CycleRowActions row={row} />
   }
 ];

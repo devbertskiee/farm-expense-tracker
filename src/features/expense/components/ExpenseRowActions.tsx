@@ -9,38 +9,32 @@ import {
 import { Row } from '@tanstack/react-table';
 import { MoreVertical, PenBoxIcon, Trash2Icon } from 'lucide-react';
 
-import { CycleResponse } from '@/features/cycle/service/api';
 import { ConfirmationDialog } from '@/shared/components/ConfirmationDialog';
 import { ModalDialog } from '@/shared/components/ModalDialog';
 import { useBoolean } from 'usehooks-ts';
-import { CycleFormContainer } from '../CycleFormContainer';
-import { CycleFormDelete } from '../CycleFormDelete';
+import { ExpenseTable } from '../service/api';
 
-interface RowActionsProps<TData> {
+interface ExpenseRowActionsProps<TData> {
   row: Row<TData>;
 }
 
-export const RowActions = <TData,>({ row }: RowActionsProps<TData>) => {
-  const cycle = row.original as CycleResponse;
+export const ExpenseRowActions = <TData,>({ row }: ExpenseRowActionsProps<TData>) => {
+  const expense = row.original as ExpenseTable;
   const { value: openEditModal, setValue: setOpenEditModal } = useBoolean(false);
   const { value: openDeleteConfirmation, setValue: setOpenDeleteConfirmation } = useBoolean(false);
 
   return (
     <>
-      <ModalDialog open={openEditModal} setOpen={setOpenEditModal} headerTitle='Edit Cycle'>
-        <CycleFormContainer open={openEditModal} setOpen={setOpenEditModal} cycle={cycle} />
+      <ModalDialog open={openEditModal} setOpen={setOpenEditModal} headerTitle='Edit Expense'>
+        <div>edit</div>
       </ModalDialog>
       <ConfirmationDialog
         open={openDeleteConfirmation}
         setOpen={setOpenDeleteConfirmation}
-        headerTitle='Delete this cycle?'
+        headerTitle='Delete this Expense?'
         description='This action cannot be reverted. Proceed?'
       >
-        <CycleFormDelete
-          isOpen={openDeleteConfirmation}
-          setIsOpen={setOpenDeleteConfirmation}
-          cycle={cycle}
-        />
+        <div>delete</div>
       </ConfirmationDialog>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
