@@ -26,7 +26,7 @@ export const ExpenseRowActions = <TData,>({ row }: ExpenseRowActionsProps<TData>
   return (
     <>
       <ModalDialog open={openEditModal} setOpen={setOpenEditModal} headerTitle='Edit Expense'>
-        <div>edit</div>
+        <div>{expense.expenseName}</div>
       </ModalDialog>
       <ConfirmationDialog
         open={openDeleteConfirmation}
