@@ -16,6 +16,12 @@ const ExpenseStatistics: FC<ExpenseStatisticsProps> = ({ className, expense }) =
 
   const expenseStatistics: StatisticInfo[] = [
     {
+      id: 'totalExpenses',
+      title: 'Overall Expenses',
+      value: getTotalSumOf(expense, 'totalAmount').toString(),
+      icon: Wheat
+    },
+    {
       id: 'totalNumberOfFeeds',
       title: 'Total Number of Feeds',
       value: getTotalSumOf(filteredFeeds, 'quantity').toString(),
