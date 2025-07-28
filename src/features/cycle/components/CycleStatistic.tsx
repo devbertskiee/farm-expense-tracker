@@ -1,6 +1,7 @@
 import CardStatistic from '@/shared/components/CardStatistic';
 import { cn, formatNumberToPeso, getTotalSumOf } from '@/shared/lib/utils';
 import { CommonProps, StatisticInfo } from '@/types/common';
+import { PhilippinePeso, PiggyBank, Recycle } from 'lucide-react';
 import { FC } from 'react';
 import { CycleResponse } from '../service/api';
 
@@ -16,17 +17,20 @@ const CycleStatistic: FC<CycleStatisticProps> = ({ className, cycles }) => {
     {
       id: 'totalCycles',
       title: 'Total Cycles',
-      value: cycles.length.toString()
+      value: cycles.length.toString(),
+      icon: Recycle
     },
     {
       id: 'totalInitialCapital',
       title: 'Total Initial Capital',
-      value: `₱ ${formatNumberToPeso(totalInitialCapital)}`
+      value: `₱ ${formatNumberToPeso(totalInitialCapital)}`,
+      icon: PhilippinePeso
     },
     {
       id: 'totalNumberOfHeads',
       title: 'Total Number of Heads',
-      value: totalNumberOfHeads.toString()
+      value: totalNumberOfHeads.toString(),
+      icon: PiggyBank
     }
   ];
 

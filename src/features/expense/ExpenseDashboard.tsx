@@ -7,7 +7,7 @@ import { ModalDialog } from '@/shared/components/ModalDialog';
 import { Button, Separator } from '@/shared/components/ui';
 import { PlusIcon } from 'lucide-react';
 import { useBoolean } from 'usehooks-ts';
-import { expenseColumn } from './components/column';
+import { expenseColumn } from './components/expenseColumn';
 import ExpenseFormContainer from './components/ExpenseFormContainer';
 import ExpenseStatistics from './components/ExpenseStatistics';
 import { useExpenseCyclesQuery } from './service/queries';

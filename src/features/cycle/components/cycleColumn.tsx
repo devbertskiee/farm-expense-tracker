@@ -9,7 +9,7 @@ import { Calendar, CircleCheck, Loader, PiggyBank } from 'lucide-react';
 import { Link } from 'react-router';
 import { CycleRowActions } from './CycleRowActions';
 
-export const columns: ColumnDef<CycleResponse>[] = [
+export const cycleColumns: ColumnDef<CycleResponse>[] = [
   {
     accessorKey: 'cycle_name',
     header: ({ column, table }) => (

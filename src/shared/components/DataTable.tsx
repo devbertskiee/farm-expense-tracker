@@ -35,6 +35,10 @@ export const DataTable = <TData, TValue>({ columns, data }: DataTableProps<TData
     {
       id: 'purchased_date',
       desc: true
+    },
+    {
+      id: 'datePurchased',
+      desc: true
     }
   ]);
 

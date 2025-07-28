@@ -13,6 +13,8 @@ import { ConfirmationDialog } from '@/shared/components/ConfirmationDialog';
 import { ModalDialog } from '@/shared/components/ModalDialog';
 import { useBoolean } from 'usehooks-ts';
 import { ExpenseTable } from '../service/api';
+import ExpenseFormContainer from './ExpenseFormContainer';
+import ExpenseFormDelete from './ExpenseFormDelete';
 
 interface ExpenseRowActionsProps<TData> {
   row: Row<TData>;
@@ -26,7 +28,7 @@ export const ExpenseRowActions = <TData,>({ row }: ExpenseRowActionsProps<TData>
   return (
     <>
       <ModalDialog open={openEditModal} setOpen={setOpenEditModal} headerTitle='Edit Expense'>
-        <div>{expense.expenseName}</div>
+        <ExpenseFormContainer expense={expense} open={openEditModal} setOpen={setOpenEditModal} />
       </ModalDialog>
       <ConfirmationDialog
         open={openDeleteConfirmation}
@@ -34,7 +36,11 @@ export const ExpenseRowActions = <TData,>({ row }: ExpenseRowActionsProps<TData>
         headerTitle='Delete this Expense?'
         description='This action cannot be reverted. Proceed?'
       >
-        <div>delete</div>
+        <ExpenseFormDelete
+          isOpen={openDeleteConfirmation}
+          setIsOpen={setOpenDeleteConfirmation}
+          expense={expense}
+        />
       </ConfirmationDialog>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>

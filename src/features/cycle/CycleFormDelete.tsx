@@ -1,6 +1,7 @@
 import { Button, Form } from '@/shared/components/ui';
 import { AlertDialogCancel, AlertDialogFooter } from '@/shared/components/ui/alert-dialog';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Loader2 } from 'lucide-react';
 import { Dispatch, FC, SetStateAction } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -13,15 +14,17 @@ type CycleFormDeleteProps = {
   cycle: CycleResponse;
 };
 
-const CycleFormDeleteSchema = z.object({
+const cycleFormDeleteSchema = z.object({
   cycleId: z.string()
 });
+
+type CycleFormDeleteSchema = z.infer<typeof cycleFormDeleteSchema>;
 
 export const CycleFormDelete: FC<CycleFormDeleteProps> = ({ setIsOpen, cycle }) => {
   const deleteCycleMutation = useDeleteCycleMutation();
 
-  const deleteFormCycle = useForm<z.infer<typeof CycleFormDeleteSchema>>({
-    resolver: zodResolver(CycleFormDeleteSchema),
+  const deleteFormCycle = useForm<CycleFormDeleteSchema>({
+    resolver: zodResolver(cycleFormDeleteSchema),
     defaultValues: {
       cycleId: cycle.id
     },
@@ -32,10 +35,8 @@ export const CycleFormDelete: FC<CycleFormDeleteProps> = ({ setIsOpen, cycle }) 
     formState: { isSubmitting }
   } = deleteFormCycle;
 
-  const onDeleteCycleSubmit: SubmitHandler<z.infer<typeof CycleFormDeleteSchema>> = async (
-    data
-  ) => {
-    deleteCycleMutation.mutate(data.cycleId, {
+  const onDeleteCycleSubmit: SubmitHandler<CycleFormDeleteSchema> = async (data) => {
+    await deleteCycleMutation.mutateAsync(data.cycleId, {
       onSuccess: () => {
         setIsOpen(false);
         deleteFormCycle.reset();
@@ -54,6 +55,7 @@ export const CycleFormDelete: FC<CycleFormDeleteProps> = ({ setIsOpen, cycle }) 
             disabled={isSubmitting}
             type='submit'
           >
+            {isSubmitting && <Loader2 className='animate-spin' />}
             Proceed
           </Button>
         </AlertDialogFooter>

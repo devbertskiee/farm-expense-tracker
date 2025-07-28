@@ -45,7 +45,7 @@ export const CycleFormContainer: FC<CycleFormContainerProps> = ({ cycle, setOpen
 
   const onSubmit: SubmitHandler<CycleFormSchema> = async (data) => {
     if (isEditing) {
-      updateCycleMutation.mutate(
+      await updateCycleMutation.mutateAsync(
         { ...data, id: cycle.id! },
         {
           onSuccess: handleFormCloseReset,
@@ -53,7 +53,7 @@ export const CycleFormContainer: FC<CycleFormContainerProps> = ({ cycle, setOpen
         }
       );
     } else {
-      addNewCycleMutation.mutate(data, {
+      await addNewCycleMutation.mutateAsync(data, {
         onSuccess: handleFormCloseReset,
         onError: () => setOpen(true)
       });

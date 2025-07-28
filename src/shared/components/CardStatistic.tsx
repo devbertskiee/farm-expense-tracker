@@ -7,11 +7,15 @@ type CardStatisticProps = {
 };
 
 const CardStatistic: FC<CardStatisticProps> = ({ statistic }) => {
+  const { title, value, icon: Icon } = statistic;
   return (
     <Card className='@container/card'>
-      <CardHeader>
-        <CardDescription>{statistic.title}</CardDescription>
-        <CardTitle>{statistic.value}</CardTitle>
+      <CardHeader className='flex flex-auto items-center justify-between'>
+        <div className='flex flex-col gap-y-0.5'>
+          <CardDescription>{title}</CardDescription>
+          <CardTitle className='text-accent-foreground font-normal'>{value}</CardTitle>
+        </div>
+        <span className='text-accent-foreground'>{Icon && <Icon />}</span>
       </CardHeader>
     </Card>
   );

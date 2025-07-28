@@ -1,6 +1,7 @@
 import CardStatistic from '@/shared/components/CardStatistic';
 import { cn, filterDataBy, formatNumberToPeso, getTotalSumOf } from '@/shared/lib/utils';
 import { CommonProps, StatisticInfo } from '@/types/common';
+import { BanknoteArrowDown, PhilippinePeso, Syringe, Wheat } from 'lucide-react';
 import { FC } from 'react';
 import { ExpenseTable } from '../service/api';
 
@@ -17,22 +18,26 @@ const ExpenseStatistics: FC<ExpenseStatisticsProps> = ({ className, expense }) =
     {
       id: 'totalNumberOfFeeds',
       title: 'Total Number of Feeds',
-      value: getTotalSumOf(filteredFeeds, 'quantity').toString()
+      value: getTotalSumOf(filteredFeeds, 'quantity').toString(),
+      icon: Wheat
     },
     {
       id: 'totalAmountOfFeeds',
       title: 'Total Amount of Feeds',
-      value: `₱ ${formatNumberToPeso(getTotalSumOf(filteredFeeds, 'totalAmount'))}`
+      value: `₱ ${formatNumberToPeso(getTotalSumOf(filteredFeeds, 'totalAmount'))}`,
+      icon: PhilippinePeso
     },
     {
       id: 'totalAmountofMeds',
       title: 'Total Amount of Medicines',
-      value: `₱ ${formatNumberToPeso(getTotalSumOf(filteredMedicine, 'totalAmount'))}`
+      value: `₱ ${formatNumberToPeso(getTotalSumOf(filteredMedicine, 'totalAmount'))}`,
+      icon: Syringe
     },
     {
       id: 'otherExpenses',
       title: 'Total Amount of Other Expense',
-      value: `₱ ${formatNumberToPeso(getTotalSumOf(filteredOtherExpense, 'totalAmount'))}`
+      value: `₱ ${formatNumberToPeso(getTotalSumOf(filteredOtherExpense, 'totalAmount'))}`,
+      icon: BanknoteArrowDown
     }
   ];
 

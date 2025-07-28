@@ -44,7 +44,9 @@ export const expenseColumn: ColumnDef<ExpenseTable>[] = [
   },
   {
     accessorKey: 'expenseType',
-    header: 'Type',
+    header: ({ column, table }) => (
+      <DataTableSortedHeader column={column} table={table} headerTitle='Type' />
+    ),
     cell: ({ row }) => {
       const expenseType = row.original.expenseType;
 

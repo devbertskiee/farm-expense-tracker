@@ -16,7 +16,8 @@ export const DataTableSortedHeader = <TData, TValue>({
   table,
   className
 }: DataTableSortedHeaderProps<TData, TValue>) => {
-  const isCurrentSorted = column.id === table.getState().sorting[0].id;
+  const sortingState = table.getState().sorting;
+  const isCurrentSorted = sortingState.some((s) => s.id === column.id);
 
   if (table.getRowCount() < 2) {
     return <p>{headerTitle}</p>;

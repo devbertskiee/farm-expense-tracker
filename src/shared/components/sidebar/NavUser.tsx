@@ -1,18 +1,18 @@
 import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar
 } from '@/shared/components/ui';
+import useAuth from '@/shared/hooks/use-auth';
 import { ChevronsUpDown, LogOut } from 'lucide-react';
 import { UserProfile } from '../UserProfile';
-import useAuth from '@/shared/hooks/use-auth';
 
 export const NavUser = () => {
   const isMobile = useSidebar();

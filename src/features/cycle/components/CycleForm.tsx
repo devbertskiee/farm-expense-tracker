@@ -16,7 +16,7 @@ import {
 } from '@/shared/components/ui';
 import { cn } from '@/shared/lib/utils';
 import { format } from 'date-fns';
-import { CalendarIcon } from 'lucide-react';
+import { CalendarIcon, Loader2 } from 'lucide-react';
 import { FC } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { CycleFormSchema } from '../cycleFormSchema';
@@ -138,31 +138,7 @@ export const CycleForm: FC<CycleFormProps> = ({ form, onSubmit, isEditing }) => 
             </FormItem>
           )}
         />
-        {/* <FormField
-            control={control}
-            name='owner_id'
-            render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel htmlFor={field.name}>Owner</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value} disabled>
-                  <FormControl>
-                    <SelectTrigger className='w-full'>
-                      <SelectValue placeholder='Select owner' />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {allUsers.map((user) => (
-                      <SelectItem key={user.id} value={user.id}>
-                        {user.email}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-         */}
+
         <DialogFooter className='flex gap-4 flex-col'>
           <DialogClose asChild>
             <Button disabled={isSubmitting} onClick={() => form.reset()} variant='outline'>
@@ -170,6 +146,7 @@ export const CycleForm: FC<CycleFormProps> = ({ form, onSubmit, isEditing }) => 
             </Button>
           </DialogClose>
           <Button disabled={isSubmitting || !isDirty} type='submit'>
+            {isSubmitting && <Loader2 className='animate-spin' />}
             {isEditing ? 'Update Cycle' : 'Add Cycle'}
           </Button>
         </DialogFooter>

@@ -1,4 +1,4 @@
-import { columns } from '@/features/cycle/components/Column';
+import { cycleColumns } from '@/features/cycle/components/cycleColumn';
 import { CycleFormContainer } from '@/features/cycle/CycleFormContainer';
 import { useCyclesByUserQuery } from '@/features/cycle/service/queries';
 import { DataTable } from '@/shared/components/DataTable';
@@ -36,7 +36,7 @@ const CycleDashboard = () => {
           <PlusIcon className='text-accent-foreground' />
           New Cycle
         </Button>
-        <DataTable columns={columns} data={cyclesQuery.data || []} />
+        <DataTable columns={cycleColumns} data={cyclesQuery.data || []} />
       </PageContainer>
     </>
   );

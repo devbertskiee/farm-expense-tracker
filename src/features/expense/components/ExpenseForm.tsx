@@ -232,7 +232,7 @@ const ExpenseForm: FC<ExpenseFormProps> = ({ form, onSubmit, isEditing = false }
             </Button>
           </DialogClose>
           <Button disabled={isSubmitting || !isDirty} type='submit'>
-            {isSubmitting && <Loader2 className='animate-spin mr-1.5' />}
+            {isSubmitting && <Loader2 className='animate-spin' />}
             {isEditing ? 'Update Expense' : 'Add Expense'}
           </Button>
         </DialogFooter>

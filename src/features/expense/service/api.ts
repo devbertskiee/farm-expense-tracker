@@ -26,4 +26,30 @@ const addNewExpense = async (expense: ExpenseFormSchema) => {
   return data;
 };
 
-export { addNewExpense, fetchExpenseCycles, type ExpenseTable, type ExpenseType };
+const updateExpense = async (expense: ExpenseFormSchema & { id: string }) => {
+  const { data, error } = await DB.from('expense')
+    .update({
+      ...expense,
+      datePurchased: expense.datePurchased.toLocaleDateString()
+    })
+    .eq('id', expense.id)
+    .select('*');
+
+  if (error) throw new Error(error.message);
+  return data;
+};
+const deleteExpense = async (expenseId: string) => {
+  const { data, error } = await DB.from('expense').delete().eq('id', expenseId).select();
+  if (error) throw new Error(error.message);
+
+  return data;
+};
+
+export {
+  addNewExpense,
+  deleteExpense,
+  fetchExpenseCycles,
+  updateExpense,
+  type ExpenseTable,
+  type ExpenseType
+};

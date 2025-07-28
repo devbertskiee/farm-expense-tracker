@@ -19,6 +19,7 @@ import {
   SelectValue
 } from '@/shared/components/ui';
 import { useAppStore } from '@/store/useStore';
+import { Loader2 } from 'lucide-react';
 import { FC } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { LoginFormSchema } from '../loginFormSchema';
@@ -100,6 +101,7 @@ export const LoginForm: FC<LoginFormProps> = ({ form, onSubmit }) => {
                     )}
                   />
                   <Button disabled={isSubmitting} type='submit' className='w-full'>
+                    {isSubmitting && <Loader2 className='animate-spin' />}
                     Login
                   </Button>
                 </form>
