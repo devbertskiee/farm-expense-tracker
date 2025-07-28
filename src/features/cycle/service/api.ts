@@ -47,7 +47,17 @@ const updateCycle = async (cycle: CycleFormSchema & { id: string }) => {
 };
 
 const deleteCycle = async (cycleId: string) => {
-  return await DB.from('cycle').delete().eq('id', cycleId);
+  const { data, error, status } = await DB.from('cycle').delete().eq('id', cycleId);
+
+  if (error) {
+    if (status === 409) {
+      throw new Error('Error: This cycle contains expenses. Delete expenses first!');
+    } else {
+      throw new Error(error.message);
+    }
+  }
+
+  return data;
 };
 
 export {
