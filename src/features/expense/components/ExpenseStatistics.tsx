@@ -19,7 +19,7 @@ const ExpenseStatistics: FC<ExpenseStatisticsProps> = ({ className, expense }) =
       id: 'totalExpenses',
       title: 'Overall Expenses',
       value: getTotalSumOf(expense, 'totalAmount').toString(),
-      icon: Wheat
+      icon: PhilippinePeso
     },
     {
       id: 'totalNumberOfFeeds',
