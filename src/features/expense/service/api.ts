@@ -6,9 +6,15 @@ type ExpenseTable = Tables<'expense'>;
 type ExpenseType = Enums<'expense_type'>;
 
 const fetchExpenseCycles = async (cycleId: string): Promise<ExpenseTable[]> => {
-  const { data, error } = await DB.from('expense').select('*').eq('cycleId', cycleId);
+  const { data, error, status } = await DB.from('expense').select('*').eq('cycleId', cycleId);
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (status === 400) {
+      throw new Error('Something went wrong fetching the data');
+    } else {
+      throw new Error(error.message);
+    }
+  }
 
   return data;
 };
@@ -40,6 +46,7 @@ const updateExpense = async (expense: ExpenseFormSchema & { id: string }) => {
 };
 const deleteExpense = async (expenseId: string) => {
   const { data, error } = await DB.from('expense').delete().eq('id', expenseId).select();
+
   if (error) throw new Error(error.message);
 
   return data;
