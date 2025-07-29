@@ -1,3 +1,4 @@
+import { DEFAULT_PAGE_INDEX, DEFAULT_PAGE_SIZE } from '@/constants/app.constants';
 import {
   Table,
   TableBody,
@@ -27,8 +28,8 @@ interface DataTableProps<TData, TValue> {
 
 export const DataTable = <TData, TValue>({ columns, data }: DataTableProps<TData, TValue>) => {
   const [pagination, setPagination] = useState<PaginationState>({
-    pageIndex: 0,
-    pageSize: 10
+    pageIndex: DEFAULT_PAGE_INDEX,
+    pageSize: DEFAULT_PAGE_SIZE
   });
 
   const [sorting, setSorting] = useState<SortingState>([
@@ -51,6 +52,8 @@ export const DataTable = <TData, TValue>({ columns, data }: DataTableProps<TData
       sorting
     }
   });
+
+  console.log(table.getRowCount());
 
   return (
     <div className='my-4'>
@@ -96,25 +99,27 @@ export const DataTable = <TData, TValue>({ columns, data }: DataTableProps<TData
         </TableBody>
       </Table>
 
-      {/* pagination */}
-      <div className='flex items-center justify-end space-x-2 py-4'>
-        <Button
-          variant='outline'
-          size='sm'
-          onClick={() => table.previousPage()}
-          disabled={!table.getCanPreviousPage()}
-        >
-          Previous
-        </Button>
-        <Button
-          variant='outline'
-          size='sm'
-          onClick={() => table.nextPage()}
-          disabled={!table.getCanNextPage()}
-        >
-          Next
-        </Button>
-      </div>
+      {/* pshow only pagination if*/}
+      {table.getRowCount() > table.getState().pagination.pageSize && (
+        <div className='flex items-center justify-end space-x-2 py-4'>
+          <Button
+            variant='outline'
+            size='sm'
+            onClick={() => table.previousPage()}
+            disabled={!table.getCanPreviousPage()}
+          >
+            Previous
+          </Button>
+          <Button
+            variant='outline'
+            size='sm'
+            onClick={() => table.nextPage()}
+            disabled={!table.getCanNextPage()}
+          >
+            Next
+          </Button>
+        </div>
+      )}
     </div>
   );
 };
