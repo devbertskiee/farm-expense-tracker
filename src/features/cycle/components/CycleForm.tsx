@@ -38,7 +38,7 @@ export const CycleForm: FC<CycleFormProps> = ({ form, onSubmit, isEditing }) => 
       <form onSubmit={form.handleSubmit(onSubmit)} className='flex flex-col gap-4'>
         <FormField
           control={control}
-          name='cycle_name'
+          name='cycleName'
           render={({ field }) => (
             <FormItem>
               <FormLabel htmlFor={field.name}>Cycle Name</FormLabel>
@@ -60,7 +60,7 @@ export const CycleForm: FC<CycleFormProps> = ({ form, onSubmit, isEditing }) => 
         <div className='flex justify-center gap-4 lg:gap-6 my-0'>
           <FormField
             control={control}
-            name='number_of_heads'
+            name='numberOfHeads'
             render={({ field }) => (
               <FormItem>
                 <FormLabel htmlFor={field.name}>Number of Heads</FormLabel>
@@ -80,7 +80,7 @@ export const CycleForm: FC<CycleFormProps> = ({ form, onSubmit, isEditing }) => 
           />
           <FormField
             control={control}
-            name='initial_capital'
+            name='initialCapital'
             render={({ field }) => (
               <FormItem>
                 <FormLabel htmlFor={field.name}>Initial Capital</FormLabel>
@@ -102,7 +102,7 @@ export const CycleForm: FC<CycleFormProps> = ({ form, onSubmit, isEditing }) => 
 
         <FormField
           control={control}
-          name='purchased_date'
+          name='datePurchased'
           render={({ field }) => (
             <FormItem className='w-full'>
               <FormLabel htmlFor={field.name}>Date Purchased</FormLabel>
@@ -127,10 +127,9 @@ export const CycleForm: FC<CycleFormProps> = ({ form, onSubmit, isEditing }) => 
                     mode='single'
                     selected={field.value}
                     onSelect={field.onChange}
-                    disabled={(date) =>
-                      date > new Date() || date < new Date('1900-01-01') || isSubmitting
-                    }
-                    initialFocus
+                    captionLayout='dropdown'
+                    startMonth={new Date(2024, 1)}
+                    disabled={(date) => date > new Date() || isSubmitting}
                   />
                 </PopoverContent>
               </Popover>

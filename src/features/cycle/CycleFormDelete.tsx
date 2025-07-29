@@ -5,13 +5,13 @@ import { Loader2 } from 'lucide-react';
 import { Dispatch, FC, SetStateAction } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { CycleResponse } from './service/api';
+import { CycleTable } from './service/api';
 import { useDeleteCycleMutation } from './service/mutation';
 
 type CycleFormDeleteProps = {
   isOpen: boolean;
   setIsOpen: Dispatch<SetStateAction<boolean>>;
-  cycle: CycleResponse;
+  cycle: CycleTable;
 };
 
 const cycleFormDeleteSchema = z.object({

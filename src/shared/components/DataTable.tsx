@@ -33,10 +33,6 @@ export const DataTable = <TData, TValue>({ columns, data }: DataTableProps<TData
 
   const [sorting, setSorting] = useState<SortingState>([
     {
-      id: 'purchased_date',
-      desc: true
-    },
-    {
       id: 'datePurchased',
       desc: true
     }

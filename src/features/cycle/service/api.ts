@@ -2,18 +2,10 @@ import { Tables } from '@/shared/db/database.types';
 import { DB } from '@/shared/db/supabase-client';
 import { CycleFormSchema } from '../cycleFormSchema';
 
-type Cycle = Tables<'cycle'>;
+type CycleTable = Tables<'cycle'>;
 
-type CycleResponse = Partial<
-  Cycle & {
-    users: Pick<Tables<'users'>, 'email'>;
-  }
->;
-
-type CycleFormProps = Omit<Cycle, 'id' | 'created_at' | 'purchased_date'>;
-
-const fetchCycles = async (): Promise<CycleResponse[]> => {
-  const { data, error } = await DB.from('cycle').select(`*, users(email)`);
+const fetchCycles = async (): Promise<CycleTable[]> => {
+  const { data, error } = await DB.from('cycle').select('*');
 
   if (error) throw new Error(error.message);
   return data;
@@ -23,9 +15,9 @@ const addNewCycle = async (cycle: CycleFormSchema) => {
   const { data, error } = await DB.from('cycle')
     .insert({
       ...cycle,
-      purchased_date: cycle.purchased_date.toLocaleDateString()
+      datePurchased: cycle.datePurchased.toLocaleDateString()
     })
-    .select(`*, users(email)`);
+    .select('*');
   if (error) throw new Error(error.message);
   return data;
 };
@@ -34,10 +26,10 @@ const updateCycle = async (cycle: CycleFormSchema & { id: string }) => {
   const { data, error } = await DB.from('cycle')
     .update({
       ...cycle,
-      purchased_date: cycle.purchased_date.toLocaleDateString()
+      datePurchased: cycle.datePurchased.toLocaleDateString()
     })
     .eq('id', cycle.id)
-    .select(`*, users(email)`);
+    .select('*');
 
   if (error) {
     throw new Error(error.message);
@@ -60,12 +52,4 @@ const deleteCycle = async (cycleId: string) => {
   return data;
 };
 
-export {
-  addNewCycle,
-  deleteCycle,
-  fetchCycles,
-  updateCycle,
-  type Cycle,
-  type CycleFormProps,
-  type CycleResponse
-};
+export { addNewCycle, deleteCycle, fetchCycles, updateCycle, type CycleTable };

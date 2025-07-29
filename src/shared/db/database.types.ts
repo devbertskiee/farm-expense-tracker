@@ -37,43 +37,35 @@ export type Database = {
       cycle: {
         Row: {
           created_at: string
-          cycle_name: string
+          cycleName: string
+          datePurchased: string
           id: string
-          initial_capital: number
-          is_harvested: boolean
-          number_of_heads: number
-          owner_id: string
-          purchased_date: string
+          initialCapital: number
+          isHarvested: boolean
+          numberOfHeads: number
+          ownerId: string
         }
         Insert: {
           created_at?: string
-          cycle_name: string
+          cycleName: string
+          datePurchased?: string
           id?: string
-          initial_capital: number
-          is_harvested?: boolean
-          number_of_heads: number
-          owner_id: string
-          purchased_date?: string
+          initialCapital: number
+          isHarvested?: boolean
+          numberOfHeads: number
+          ownerId: string
         }
         Update: {
           created_at?: string
-          cycle_name?: string
+          cycleName?: string
+          datePurchased?: string
           id?: string
-          initial_capital?: number
-          is_harvested?: boolean
-          number_of_heads?: number
-          owner_id?: string
-          purchased_date?: string
+          initialCapital?: number
+          isHarvested?: boolean
+          numberOfHeads?: number
+          ownerId?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "cycle_owner_id_fkey"
-            columns: ["owner_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       expense: {
         Row: {
@@ -124,21 +116,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
-      }
-      users: {
-        Row: {
-          email: string | null
-          id: string
-        }
-        Insert: {
-          email?: string | null
-          id: string
-        }
-        Update: {
-          email?: string | null
-          id?: string
-        }
-        Relationships: []
       }
     }
     Views: {

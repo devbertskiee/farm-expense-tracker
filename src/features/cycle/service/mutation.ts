@@ -1,4 +1,4 @@
-import { addNewCycle, CycleResponse, deleteCycle, updateCycle } from '@/features/cycle/service/api';
+import { addNewCycle, CycleTable, deleteCycle, updateCycle } from '@/features/cycle/service/api';
 import { cycleQueryOptions } from '@/features/cycle/service/queries';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CycleFormSchema } from '../cycleFormSchema';
@@ -22,7 +22,9 @@ const useAddNewCycleMutation = () => {
               ...oldData,
               {
                 ...newCycle,
-                purchased_date: newCycle.purchased_date.toLocaleDateString()
+                id: '',
+                created_at: '',
+                datePurchased: newCycle.datePurchased.toLocaleDateString()
               }
             ]
           : oldData;
@@ -51,7 +53,7 @@ const useUpdateCycleMutation = () => {
       const queryKey = cycleQueryOptions.queryKey;
       await queryClient.cancelQueries({ queryKey });
 
-      const existingCycleCache = queryClient.getQueryData<CycleResponse[]>(queryKey);
+      const existingCycleCache = queryClient.getQueryData<CycleTable[]>(queryKey);
 
       if (existingCycleCache) {
         queryClient.setQueryData(queryKey, (oldData) => {
@@ -60,7 +62,7 @@ const useUpdateCycleMutation = () => {
               return {
                 ...cycle,
                 ...updatedDataCycle,
-                purchased_date: updatedDataCycle.purchased_date.toLocaleDateString()
+                datePurchased: updatedDataCycle.datePurchased.toLocaleDateString()
               };
             }
 

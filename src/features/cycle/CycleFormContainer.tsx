@@ -1,14 +1,14 @@
 import { CycleForm } from '@/features/cycle/components/CycleForm';
-import { CycleResponse } from '@/features/cycle/service/api';
 import { useAddNewCycleMutation, useUpdateCycleMutation } from '@/features/cycle/service/mutation';
 import { useAppStore } from '@/store/useStore';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Dispatch, FC, SetStateAction } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { cycleFormSchema, CycleFormSchema, defaultValues } from './cycleFormSchema';
+import { CycleTable } from './service/api';
 
 type CycleFormContainerProps = {
-  cycle?: CycleResponse;
+  cycle?: CycleTable;
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
 };
@@ -25,16 +25,16 @@ export const CycleFormContainer: FC<CycleFormContainerProps> = ({ cycle, setOpen
     mode: 'onSubmit',
     defaultValues: isEditing
       ? {
-          cycle_name: cycle.cycle_name,
-          initial_capital: cycle.initial_capital,
-          is_harvested: cycle.is_harvested,
-          number_of_heads: cycle.number_of_heads,
-          owner_id: cycle.owner_id,
-          purchased_date: new Date(cycle.purchased_date!)
+          cycleName: cycle.cycleName,
+          initialCapital: cycle.initialCapital,
+          isHarvested: cycle.isHarvested,
+          numberOfHeads: cycle.numberOfHeads,
+          ownerId: cycle.ownerId,
+          datePurchased: new Date(cycle.datePurchased!)
         }
       : {
           ...defaultValues,
-          owner_id: allUsers.find((user) => user.id === currentUser?.id)?.id
+          ownerId: allUsers.find((user) => user.id === currentUser?.id)?.id
         }
   });
 

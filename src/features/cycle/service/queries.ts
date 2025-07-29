@@ -1,4 +1,4 @@
-import { CycleResponse, fetchCycles } from '@/features/cycle/service/api';
+import { CycleTable, fetchCycles } from '@/features/cycle/service/api';
 import { NotifyOnChangeProps, queryOptions, useQuery } from '@tanstack/react-query';
 
 const cycleKeys = {
@@ -14,8 +14,8 @@ const cycleQueryOptions = queryOptions({
   gcTime: 60_000
 });
 
-const useCyclesQuery = <TData = CycleResponse[]>(
-  filters?: (data: CycleResponse[]) => TData,
+const useCyclesQuery = <TData = CycleTable[]>(
+  filters?: (data: CycleTable[]) => TData,
   notifyOnChangeProps?: NotifyOnChangeProps
 ) => {
   return useQuery({
@@ -26,9 +26,9 @@ const useCyclesQuery = <TData = CycleResponse[]>(
 };
 
 const useCyclesByUserQuery = (userId: string) => {
-  const filteredList = (data: CycleResponse[]) => data.filter((cycle) => cycle.owner_id === userId);
+  const filteredList = (data: CycleTable[]) => data.filter((cycle) => cycle.ownerId === userId);
 
-  return useCyclesQuery<CycleResponse[]>(filteredList, ['data']);
+  return useCyclesQuery<CycleTable[]>(filteredList, ['data']);
 };
 
 export { cycleKeys, cycleQueryOptions, useCyclesByUserQuery };

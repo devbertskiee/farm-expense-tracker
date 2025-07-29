@@ -1,3 +1,5 @@
+import { ConfirmationDialog } from '@/shared/components/ConfirmationDialog';
+import { ModalDialog } from '@/shared/components/ModalDialog';
 import {
   Button,
   DropdownMenu,
@@ -8,20 +10,17 @@ import {
 } from '@/shared/components/ui';
 import { Row } from '@tanstack/react-table';
 import { MoreVertical, PenBoxIcon, Trash2Icon } from 'lucide-react';
-
-import { CycleResponse } from '@/features/cycle/service/api';
-import { ConfirmationDialog } from '@/shared/components/ConfirmationDialog';
-import { ModalDialog } from '@/shared/components/ModalDialog';
 import { useBoolean } from 'usehooks-ts';
 import { CycleFormContainer } from '../CycleFormContainer';
 import { CycleFormDelete } from '../CycleFormDelete';
+import { CycleTable } from '../service/api';
 
 interface CycleRowActionsProps<TData> {
   row: Row<TData>;
 }
 
 export const CycleRowActions = <TData,>({ row }: CycleRowActionsProps<TData>) => {
-  const cycle = row.original as CycleResponse;
+  const cycle = row.original as CycleTable;
   const { value: openEditModal, setValue: setOpenEditModal } = useBoolean(false);
   const { value: openDeleteConfirmation, setValue: setOpenDeleteConfirmation } = useBoolean(false);
 

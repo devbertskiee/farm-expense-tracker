@@ -22,7 +22,7 @@ export const ModalDialog: FC<ModalDialogProps> = ({
       <DialogContent
         onEscapeKeyDown={(e) => e.preventDefault()}
         onInteractOutside={(e) => e.preventDefault()}
-        className={cn('sm:top-[20%] top-[30%]', className)}
+        className={cn('top-[40%] sm:top-[30%]', className)}
         {...props}
       >
         <DialogHeader>

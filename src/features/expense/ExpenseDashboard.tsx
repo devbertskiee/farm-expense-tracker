@@ -29,7 +29,6 @@ const ExpenseDashboard = () => {
   return (
     <>
       <ModalDialog
-        className='sm:top-[30%] top-[20%]'
         open={openAddExpenseModal}
         setOpen={setOpenAddExpenseModal}
         headerTitle='New Expense'

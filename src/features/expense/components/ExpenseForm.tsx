@@ -170,9 +170,9 @@ const ExpenseForm: FC<ExpenseFormProps> = ({ form, onSubmit, isEditing = false }
                     mode='single'
                     selected={field.value}
                     onSelect={field.onChange}
-                    disabled={(date) =>
-                      date > new Date() || date < new Date('1900-01-01') || isSubmitting
-                    }
+                    captionLayout='dropdown'
+                    startMonth={new Date(2024, 1)}
+                    disabled={(date) => date > new Date() || isSubmitting}
                     initialFocus
                   />
                 </PopoverContent>

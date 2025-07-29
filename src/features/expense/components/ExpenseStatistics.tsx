@@ -18,7 +18,7 @@ const ExpenseStatistics: FC<ExpenseStatisticsProps> = ({ className, expense }) =
     {
       id: 'totalExpenses',
       title: 'Overall Expenses',
-      value: getTotalSumOf(expense, 'totalAmount').toString(),
+      value: `₱ ${formatNumberToPeso(getTotalSumOf(expense, 'totalAmount'))}`,
       icon: PhilippinePeso
     },
     {

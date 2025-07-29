@@ -3,15 +3,15 @@ import { cn, formatNumberToPeso, getTotalSumOf } from '@/shared/lib/utils';
 import { CommonProps, StatisticInfo } from '@/types/common';
 import { PhilippinePeso, PiggyBank, Recycle } from 'lucide-react';
 import { FC } from 'react';
-import { CycleResponse } from '../service/api';
+import { CycleTable } from '../service/api';
 
 type CycleStatisticProps = CommonProps & {
-  cycles: CycleResponse[];
+  cycles: CycleTable[];
 };
 
 const CycleStatistic: FC<CycleStatisticProps> = ({ className, cycles }) => {
-  const totalInitialCapital = getTotalSumOf(cycles, 'initial_capital');
-  const totalNumberOfHeads = getTotalSumOf(cycles, 'number_of_heads');
+  const totalInitialCapital = getTotalSumOf(cycles, 'initialCapital');
+  const totalNumberOfHeads = getTotalSumOf(cycles, 'numberOfHeads');
 
   const cycleStatistics: StatisticInfo[] = [
     {
