@@ -39,6 +39,7 @@ export type Database = {
           created_at: string
           cycleName: string
           datePurchased: string
+          harvestId: string | null
           id: string
           initialCapital: number
           isHarvested: boolean
@@ -49,6 +50,7 @@ export type Database = {
           created_at?: string
           cycleName: string
           datePurchased?: string
+          harvestId?: string | null
           id?: string
           initialCapital: number
           isHarvested?: boolean
@@ -59,13 +61,22 @@ export type Database = {
           created_at?: string
           cycleName?: string
           datePurchased?: string
+          harvestId?: string | null
           id?: string
           initialCapital?: number
           isHarvested?: boolean
           numberOfHeads?: number
           ownerId?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "cycle_harvestId_fkey"
+            columns: ["harvestId"]
+            isOneToOne: false
+            referencedRelation: "harvest"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       expense: {
         Row: {
@@ -110,6 +121,41 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "expense_cycleId_fkey"
+            columns: ["cycleId"]
+            isOneToOne: false
+            referencedRelation: "cycle"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      harvest: {
+        Row: {
+          created_at: string
+          cycleId: string
+          dateHarvested: string
+          id: string
+          ownerId: string
+          totalAmount: number
+        }
+        Insert: {
+          created_at?: string
+          cycleId: string
+          dateHarvested?: string
+          id?: string
+          ownerId: string
+          totalAmount: number
+        }
+        Update: {
+          created_at?: string
+          cycleId?: string
+          dateHarvested?: string
+          id?: string
+          ownerId?: string
+          totalAmount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "harvest_cycleId_fkey"
             columns: ["cycleId"]
             isOneToOne: false
             referencedRelation: "cycle"

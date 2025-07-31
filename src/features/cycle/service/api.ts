@@ -1,14 +1,26 @@
+import { HarvestTable } from '@/features/harvest/service/api';
 import { Tables } from '@/shared/db/database.types';
 import { DB } from '@/shared/db/supabase-client';
+import { QueryData } from '@supabase/supabase-js';
 import { CycleFormSchema } from '../cycleFormSchema';
 
-type CycleTable = Tables<'cycle'>;
+type CycleTable = Tables<'cycle'> & {
+  harvest: Pick<HarvestTable, 'totalAmount' | 'dateHarvested'> | null;
+};
 
-const fetchCycles = async (): Promise<CycleTable[]> => {
-  const { data, error } = await DB.from('cycle').select('*');
+const fetchCycles = async () => {
+  const cyclesWithHarvestQuery = DB.from('cycle').select(
+    `*, harvest:harvestId(totalAmount, dateHarvested)`
+  );
+
+  type CyclesWithHarvest = QueryData<typeof cyclesWithHarvestQuery>;
+
+  const { data, error } = await cyclesWithHarvestQuery;
 
   if (error) throw new Error(error.message);
-  return data;
+
+  const cyclesWithHarvest: CyclesWithHarvest = data;
+  return cyclesWithHarvest;
 };
 
 const addNewCycle = async (cycle: CycleFormSchema) => {
@@ -52,4 +64,32 @@ const deleteCycle = async (cycleId: string) => {
   return data;
 };
 
-export { addNewCycle, deleteCycle, fetchCycles, updateCycle, type CycleTable };
+const setCycleStatus = async (status: boolean, cyleId: string): Promise<boolean> => {
+  const { error } = await DB.from('cycle')
+    .update({
+      isHarvested: status
+    })
+    .eq('id', cyleId);
+
+  return error ? false : true;
+};
+
+const setHarvestId = async (harvestId: string | null, cycleId: string): Promise<boolean> => {
+  const { error } = await DB.from('cycle')
+    .update({
+      harvestId
+    })
+    .eq('id', cycleId);
+
+  return error ? false : true;
+};
+
+export {
+  addNewCycle,
+  deleteCycle,
+  fetchCycles,
+  setCycleStatus,
+  setHarvestId,
+  updateCycle,
+  type CycleTable
+};

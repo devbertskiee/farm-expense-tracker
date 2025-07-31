@@ -1,3 +1,5 @@
+import HarvestFormContainer from '@/features/harvest/components/HarvestFormContainer';
+import HarvestFormDelete from '@/features/harvest/components/HarvestFormDelete';
 import { ConfirmationDialog } from '@/shared/components/ConfirmationDialog';
 import { ModalDialog } from '@/shared/components/ModalDialog';
 import {
@@ -9,7 +11,7 @@ import {
   DropdownMenuTrigger
 } from '@/shared/components/ui';
 import { Row } from '@tanstack/react-table';
-import { MoreVertical, PenBoxIcon, Trash2Icon } from 'lucide-react';
+import { MoreVertical, PenBoxIcon, Trash2Icon, Wheat, WheatOff } from 'lucide-react';
 import { useBoolean } from 'usehooks-ts';
 import { CycleFormContainer } from '../CycleFormContainer';
 import { CycleFormDelete } from '../CycleFormDelete';
@@ -22,12 +24,22 @@ interface CycleRowActionsProps<TData> {
 export const CycleRowActions = <TData,>({ row }: CycleRowActionsProps<TData>) => {
   const cycle = row.original as CycleTable;
   const { value: openEditModal, setValue: setOpenEditModal } = useBoolean(false);
+  const { value: openHarvestModal, setValue: setOpenHarvestModal } = useBoolean(false);
   const { value: openDeleteConfirmation, setValue: setOpenDeleteConfirmation } = useBoolean(false);
+  const { value: openDeleteHarvestConfirmation, setValue: setOpenDeleteHarvestConfirmation } =
+    useBoolean(false);
 
   return (
     <>
       <ModalDialog open={openEditModal} setOpen={setOpenEditModal} headerTitle='Edit Cycle'>
         <CycleFormContainer open={openEditModal} setOpen={setOpenEditModal} cycle={cycle} />
+      </ModalDialog>
+      <ModalDialog
+        open={openHarvestModal}
+        setOpen={setOpenHarvestModal}
+        headerTitle='Time to Harvest'
+      >
+        <HarvestFormContainer cycle={cycle} open={openHarvestModal} setOpen={setOpenHarvestModal} />
       </ModalDialog>
       <ConfirmationDialog
         open={openDeleteConfirmation}
@@ -39,6 +51,19 @@ export const CycleRowActions = <TData,>({ row }: CycleRowActionsProps<TData>) =>
           isOpen={openDeleteConfirmation}
           setIsOpen={setOpenDeleteConfirmation}
           cycle={cycle}
+        />
+      </ConfirmationDialog>
+      <ConfirmationDialog
+        open={openDeleteHarvestConfirmation}
+        setOpen={setOpenDeleteHarvestConfirmation}
+        headerTitle='Delete harvest?'
+        description='This action cannot be reverted. Proceed?'
+      >
+        <HarvestFormDelete
+          harvestId={cycle.harvestId || ''}
+          cycleId={cycle.id}
+          open={openDeleteHarvestConfirmation}
+          setIsOpen={setOpenDeleteHarvestConfirmation}
         />
       </ConfirmationDialog>
       <DropdownMenu modal={false}>
@@ -68,6 +93,24 @@ export const CycleRowActions = <TData,>({ row }: CycleRowActionsProps<TData>) =>
             >
               <Trash2Icon className='text-red-500' />
               Delete
+            </Button>
+          </DropdownMenuItem>
+          <DropdownMenuItem className='h-8 p-0'>
+            <Button
+              onClick={() =>
+                cycle.isHarvested
+                  ? setOpenDeleteHarvestConfirmation(true)
+                  : setOpenHarvestModal(true)
+              }
+              variant='ghost'
+              className='flex items-center justify-start w-full'
+            >
+              {cycle.isHarvested ? (
+                <WheatOff className='text-red-500' />
+              ) : (
+                <Wheat className='text-accent-foreground' />
+              )}
+              {cycle.isHarvested ? 'UnHarvest' : 'Harvest'}
             </Button>
           </DropdownMenuItem>
         </DropdownMenuContent>

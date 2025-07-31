@@ -53,8 +53,6 @@ export const DataTable = <TData, TValue>({ columns, data }: DataTableProps<TData
     }
   });
 
-  console.log(table.getRowCount());
-
   return (
     <div className='my-4'>
       <Table className='border-1 text-muted-foreground'>

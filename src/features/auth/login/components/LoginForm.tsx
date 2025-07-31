@@ -1,3 +1,4 @@
+import { appConfig } from '@/config/app.config';
 import { ProfileImage } from '@/shared/components/ProfileImage';
 import {
   Button,
@@ -42,10 +43,12 @@ export const LoginForm: FC<LoginFormProps> = ({ form, onSubmit }) => {
       <div className='w-full max-w-sm'>
         <div className='flex flex-col gap-4'>
           <Card>
-            <CardHeader className='flex items-center justify-center gap-2'>
-              <ProfileImage className='h-10 w-10' src='https://github.com/shadcn.png' email='ss' />
+            <CardHeader className='flex items-center justify-center gap-1'>
+              <ProfileImage className='h-16 w-12' src={appConfig.logoUrl} email='email@email.com' />
               <div>
-                <CardTitle className='text-2xl'>Welcome Back</CardTitle>
+                <CardTitle className=' text-2xl lg:text-3xl  capitalize text-accent-foreground'>
+                  Piggy-Beez
+                </CardTitle>
               </div>
             </CardHeader>
             <CardContent>
