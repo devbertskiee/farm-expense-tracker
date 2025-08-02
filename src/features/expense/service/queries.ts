@@ -16,9 +16,13 @@ const expenseQueryOptions = (ownerId: string) =>
     queryKey: expenseKeys.expense(ownerId),
     queryFn: async () => {
       const results = await fetchExpenseCycles(ownerId);
-      const harvest = await fetchHarvestList({ key: 'cycle', cycleId: results[0].cycleId });
 
-      if (results) {
+      if (results.length > 0) {
+        const harvest = await fetchHarvestList({
+          key: 'cycle',
+          cycleId: results[0].cycleId || ''
+        });
+
         setExpense(results, harvest);
       }
       return results;

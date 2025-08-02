@@ -31,7 +31,8 @@ export const createExpenseSlice: StateCreator<ExpenseSlice, [], [], ExpenseSlice
     const filteredMedicine = filterDataBy(expense, 'expenseType', 'medicine');
     const filteredOtherExpense = filterDataBy(expense, 'expenseType', 'other');
     const overAllExpense = getTotalSumOf(expense, 'totalAmount');
-    const totalInvested = expense[0].cycleStatus.initialCapital + overAllExpense;
+    const totalInvested =
+      expense.length > 0 ? expense[0].cycleStatus.initialCapital + overAllExpense : 0;
     const totalAmountOFeeds = `₱ ${formatNumberToPeso(getTotalSumOf(filteredFeeds, 'totalAmount'))}`;
     const totalNumberOfFeeds = `${getTotalSumOf(filteredFeeds, 'quantity')}`;
     const totalAmountOfMedicines = `₱ ${formatNumberToPeso(getTotalSumOf(filteredMedicine, 'totalAmount'))}`;
@@ -42,14 +43,14 @@ export const createExpenseSlice: StateCreator<ExpenseSlice, [], [], ExpenseSlice
       harvest.length > 0 ? `₱ ${formatNumberToPeso(harvest[0].totalAmount)}` : '';
 
     set({
-      overAllExpense: `₱ ${overAllExpense}`,
+      overAllExpense: `₱ ${formatNumberToPeso(overAllExpense)}`,
       totalInvested: `₱ ${totalInvested}`,
       totalNumberOfFeeds,
       totalAmountOFeeds,
       totalAmountOfMedicines,
       totalAmountOfOtherExpenses,
       totalHarvestAmount,
-      isCycleHarvested: expense[0].cycleStatus.isHarvested,
+      isCycleHarvested: expense.length > 0 && expense[0].cycleStatus.isHarvested,
       netIncome
     });
   }
