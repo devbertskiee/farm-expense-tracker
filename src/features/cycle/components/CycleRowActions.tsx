@@ -34,6 +34,7 @@ export const CycleRowActions = <TData,>({ row }: CycleRowActionsProps<TData>) =>
       <ModalDialog open={openEditModal} setOpen={setOpenEditModal} headerTitle='Edit Cycle'>
         <CycleFormContainer open={openEditModal} setOpen={setOpenEditModal} cycle={cycle} />
       </ModalDialog>
+
       <ModalDialog
         open={openHarvestModal}
         setOpen={setOpenHarvestModal}
@@ -41,6 +42,7 @@ export const CycleRowActions = <TData,>({ row }: CycleRowActionsProps<TData>) =>
       >
         <HarvestFormContainer cycle={cycle} open={openHarvestModal} setOpen={setOpenHarvestModal} />
       </ModalDialog>
+
       <ConfirmationDialog
         open={openDeleteConfirmation}
         setOpen={setOpenDeleteConfirmation}
@@ -95,24 +97,26 @@ export const CycleRowActions = <TData,>({ row }: CycleRowActionsProps<TData>) =>
               Delete
             </Button>
           </DropdownMenuItem>
-          <DropdownMenuItem className='h-8 p-0'>
-            <Button
-              onClick={() =>
-                cycle.isHarvested
-                  ? setOpenDeleteHarvestConfirmation(true)
-                  : setOpenHarvestModal(true)
-              }
-              variant='ghost'
-              className='flex items-center justify-start w-full'
-            >
-              {cycle.isHarvested ? (
-                <WheatOff className='text-red-500' />
-              ) : (
-                <Wheat className='text-accent-foreground' />
-              )}
-              {cycle.isHarvested ? 'UnHarvest' : 'Harvest'}
-            </Button>
-          </DropdownMenuItem>
+          {cycle.expense[0].totalExpenseCount > 0 && (
+            <DropdownMenuItem className='h-8 p-0'>
+              <Button
+                onClick={() =>
+                  cycle.isHarvested
+                    ? setOpenDeleteHarvestConfirmation(true)
+                    : setOpenHarvestModal(true)
+                }
+                variant='ghost'
+                className='flex items-center justify-start w-full'
+              >
+                {cycle.isHarvested ? (
+                  <WheatOff className='text-red-500' />
+                ) : (
+                  <Wheat className='text-accent-foreground' />
+                )}
+                {cycle.isHarvested ? 'UnHarvest' : 'Harvest'}
+              </Button>
+            </DropdownMenuItem>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
     </>

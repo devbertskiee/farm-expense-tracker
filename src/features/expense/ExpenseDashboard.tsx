@@ -4,8 +4,10 @@ import { useParams } from 'react-router';
 
 import Loading from '@/shared/components/Loading';
 import { ModalDialog } from '@/shared/components/ModalDialog';
+import NotificationStatus from '@/shared/components/NotificationStatus';
 import { Button, Separator } from '@/shared/components/ui';
-import { PlusIcon } from 'lucide-react';
+import { useAppStore } from '@/store/useStore';
+import { AlertCircleIcon, PlusIcon } from 'lucide-react';
 import { useBoolean } from 'usehooks-ts';
 import { expenseColumn } from './components/expenseColumn';
 import ExpenseFormContainer from './components/ExpenseFormContainer';
@@ -13,6 +15,7 @@ import ExpenseStatistics from './components/ExpenseStatistics';
 import { useExpenseCyclesQuery } from './service/queries';
 
 const ExpenseDashboard = () => {
+  const isCycleHarvested = useAppStore.use.isCycleHarvested();
   const { value: openAddExpenseModal, setValue: setOpenAddExpenseModal } = useBoolean(false);
   const params = useParams();
   const cycleId = params.cycleId as string;
@@ -25,6 +28,14 @@ const ExpenseDashboard = () => {
   if (expenseCycleQuery.error) {
     return <div>{expenseCycleQuery.error.message}</div>;
   }
+
+  const cycleStatusAlert = isCycleHarvested ? (
+    <NotificationStatus
+      title='This cycle already harvested'
+      description='You can only view informations.'
+      icon={AlertCircleIcon}
+    />
+  ) : null;
 
   return (
     <>
@@ -40,12 +51,19 @@ const ExpenseDashboard = () => {
         />
       </ModalDialog>
       <PageContainer>
-        <ExpenseStatistics expense={expenseCycleQuery.data} />
+        {cycleStatusAlert}
+        {expenseCycleQuery.data.length > 0 && <ExpenseStatistics />}
         <Separator className='my-3' />
-        <Button className='ml-auto' variant='outline' onClick={() => setOpenAddExpenseModal(true)}>
-          <PlusIcon className='text-accent-foreground' />
-          New Expense
-        </Button>
+        {!isCycleHarvested && (
+          <Button
+            className='ml-auto'
+            variant='outline'
+            onClick={() => setOpenAddExpenseModal(true)}
+          >
+            <PlusIcon className='text-accent-foreground' />
+            New Expense
+          </Button>
+        )}
         <DataTable columns={expenseColumn} data={expenseCycleQuery.data} />
       </PageContainer>
     </>

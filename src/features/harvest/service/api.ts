@@ -5,8 +5,21 @@ import { HarvestFormSchema } from '../harvestFormSchema';
 
 type HarvestTable = Tables<'harvest'>;
 
-const fetchHarvestList = async (harvestId: string) => {
-  const { data, error } = await DB.from('harvest').select('*').eq('id', harvestId);
+type HarvestIdQuery = {
+  key: 'harvest';
+  harvestId: string;
+};
+type CycleIdQuery = {
+  key: 'cycle';
+  cycleId: string;
+};
+
+const fetchHarvestList = async (query: HarvestIdQuery | CycleIdQuery) => {
+  const queryValue = query.key === 'harvest' ? query.harvestId : query.cycleId;
+  const { data, error } = await DB.from('harvest')
+    .select('*')
+    .eq(`${query.key === 'harvest' ? 'id' : 'cycleId'}`, queryValue);
+
   if (error) throw new Error(error.message);
 
   return data;

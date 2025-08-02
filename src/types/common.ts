@@ -11,4 +11,5 @@ export interface StatisticInfo {
   title: string;
   value: string;
   icon?: ElementType;
+  hidden?: boolean;
 }

@@ -97,6 +97,6 @@ export const expenseColumn: ColumnDef<ExpenseTable>[] = [
   },
   {
     id: 'actions',
-    cell: ({ row }) => <ExpenseRowActions row={row} />
+    cell: ({ row }) => !row.original.cycleStatus.isHarvested && <ExpenseRowActions row={row} />
   }
 ];

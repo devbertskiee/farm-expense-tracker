@@ -26,6 +26,7 @@ const useAddNewCycleMutation = () => {
                 harvestId: '',
                 harvest: null,
                 created_at: '',
+                expense: [{ totalExpenseCount: 0 }],
                 datePurchased: newCycle.datePurchased.toLocaleDateString()
               }
             ]

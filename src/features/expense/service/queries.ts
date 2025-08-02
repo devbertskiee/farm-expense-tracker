@@ -1,3 +1,5 @@
+import { fetchHarvestList } from '@/features/harvest/service/api';
+import { useAppStore } from '@/store/useStore';
 import { NotifyOnChangeProps, queryOptions, useQuery } from '@tanstack/react-query';
 import { ExpenseTable, fetchExpenseCycles } from './api';
 
@@ -7,10 +9,20 @@ const expenseKeys = {
   expense: (id: string) => [...expenseKeys.expenseLists(), id] as const
 };
 
+const setExpense = useAppStore.getState().setExpense;
+
 const expenseQueryOptions = (ownerId: string) =>
   queryOptions({
     queryKey: expenseKeys.expense(ownerId),
-    queryFn: () => fetchExpenseCycles(ownerId),
+    queryFn: async () => {
+      const results = await fetchExpenseCycles(ownerId);
+      const harvest = await fetchHarvestList({ key: 'cycle', cycleId: results[0].cycleId });
+
+      if (results) {
+        setExpense(results, harvest);
+      }
+      return results;
+    },
     gcTime: 60_000
   });
 

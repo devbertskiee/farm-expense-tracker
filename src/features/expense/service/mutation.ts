@@ -25,6 +25,7 @@ const useAddNewExpenseMutation = () => {
               {
                 ...newExpense,
                 id: '', // temporary fill
+                cycleStatus: { isHarvested: false, initialCapital: 0 },
                 created_at: '', // temporary fill
                 datePurchased: newExpense.datePurchased.toLocaleDateString()
               }

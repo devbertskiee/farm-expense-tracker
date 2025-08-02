@@ -1,4 +1,5 @@
 import { LOGO_URL } from '@/constants/app.constants';
+import { PATH } from '@/shared/lib/path';
 import { PiggyBank } from 'lucide-react';
 import { ElementType } from 'react';
 
@@ -16,7 +17,7 @@ export const appConfig: AppConfig = {
   name: 'Piggy Beez',
   icon: PiggyBank,
   logoUrl: LOGO_URL,
-  authenticatedEntryPath: '/home',
+  authenticatedEntryPath: PATH.toCycleDashboard(),
   unAuthenticatedEntryPath: '/login',
   authPath: '/auth',
   rootPath: '/'

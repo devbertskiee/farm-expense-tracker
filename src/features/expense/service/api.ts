@@ -1,12 +1,21 @@
 import { Enums, Tables } from '@/shared/db/database.types';
 import { DB } from '@/shared/db/supabase-client';
+import { QueryData } from '@supabase/supabase-js';
 import { ExpenseFormSchema } from '../expenseFormSchema';
 
-type ExpenseTable = Tables<'expense'>;
+type ExpenseTable = Tables<'expense'> & {
+  cycleStatus: { isHarvested: boolean; initialCapital: number };
+};
 type ExpenseType = Enums<'expense_type'>;
 
 const fetchExpenseCycles = async (cycleId: string): Promise<ExpenseTable[]> => {
-  const { data, error, status } = await DB.from('expense').select('*').eq('cycleId', cycleId);
+  const expenseWithCycleStatusQuery = DB.from('expense')
+    .select('*, cycleStatus:cycleId(isHarvested, initialCapital)')
+    .eq('cycleId', cycleId);
+
+  type ExpenseWithCycleStatus = QueryData<typeof expenseWithCycleStatusQuery>;
+
+  const { data, error, status } = await expenseWithCycleStatusQuery;
 
   if (error) {
     if (status === 400) {
@@ -16,7 +25,9 @@ const fetchExpenseCycles = async (cycleId: string): Promise<ExpenseTable[]> => {
     }
   }
 
-  return data;
+  const expenseWithStatus: ExpenseWithCycleStatus = data;
+
+  return expenseWithStatus;
 };
 
 const addNewExpense = async (expense: ExpenseFormSchema) => {

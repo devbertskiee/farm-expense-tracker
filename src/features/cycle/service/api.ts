@@ -6,11 +6,12 @@ import { CycleFormSchema } from '../cycleFormSchema';
 
 type CycleTable = Tables<'cycle'> & {
   harvest: Pick<HarvestTable, 'totalAmount' | 'dateHarvested'> | null;
+  expense: { totalExpenseCount: number }[];
 };
 
 const fetchCycles = async () => {
   const cyclesWithHarvestQuery = DB.from('cycle').select(
-    `*, harvest:harvestId(totalAmount, dateHarvested)`
+    `*, expense(totalExpenseCount:count), harvest:harvestId(totalAmount, dateHarvested)`
   );
 
   type CyclesWithHarvest = QueryData<typeof cyclesWithHarvestQuery>;

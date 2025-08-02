@@ -30,7 +30,7 @@ const CycleDashboard = () => {
         <CycleFormContainer open={open} setOpen={setOpen} />
       </ModalDialog>
       <PageContainer>
-        <CycleStatistic cycles={cyclesQuery.data} />
+        {cyclesQuery.data.length > 0 && <CycleStatistic />}
         <Separator className='my-3' />
         <Button className='ml-auto' onClick={() => setOpen(true)} variant='outline'>
           <PlusIcon className='text-accent-foreground' />

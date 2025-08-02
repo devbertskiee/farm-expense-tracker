@@ -10,7 +10,7 @@ const harvestKeys = {
 const harvestQueryOptions = (harvestId: string) => {
   return queryOptions({
     queryKey: harvestKeys.harvest(harvestId),
-    queryFn: () => fetchHarvestList(harvestId),
+    queryFn: () => fetchHarvestList({ key: 'harvest', harvestId }),
     gcTime: 60_000
   });
 };

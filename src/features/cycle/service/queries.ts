@@ -1,4 +1,5 @@
 import { CycleTable, fetchCycles } from '@/features/cycle/service/api';
+import { useAppStore } from '@/store/useStore';
 import { NotifyOnChangeProps, queryOptions, useQuery } from '@tanstack/react-query';
 
 const cycleKeys = {
@@ -8,9 +9,18 @@ const cycleKeys = {
   cycle: (id: string) => [...cycleKeys.cycleLists(), id] as const
 };
 
+//calling actions outside react component
+const setCycles = useAppStore.getState().setCycles;
+
 const cycleQueryOptions = queryOptions({
   queryKey: cycleKeys.cycleLists(),
-  queryFn: fetchCycles,
+  queryFn: async () => {
+    const results = await fetchCycles();
+    if (results) {
+      setCycles(results);
+    }
+    return results;
+  },
   gcTime: 60_000
 });
 
