@@ -21,7 +21,7 @@ const CycleStatistic: FC<CycleStatisticProps> = ({ className }) => {
     },
     {
       id: 'totalInitialCapital',
-      title: 'Total Initial Capital',
+      title: 'Current Active Capital',
       value: totalInitialCapital,
       icon: PhilippinePeso
     },

@@ -38,7 +38,7 @@ export const filterDataBy = <T extends object, K extends keyof T>(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   val: any
 ): T[] => {
-  if (typeof val === 'string' || typeof val === 'number') {
+  if (typeof val === 'string' || typeof val === 'number' || typeof val == 'boolean') {
     return data.filter((currentVal) => currentVal[key] === val);
   }
 

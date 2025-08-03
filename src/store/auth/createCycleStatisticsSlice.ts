@@ -1,5 +1,5 @@
 import { CycleTable } from '@/features/cycle/service/api';
-import { formatNumberToPeso, getTotalSumOf } from '@/shared/lib/utils';
+import { filterDataBy, formatNumberToPeso, getTotalSumOf } from '@/shared/lib/utils';
 import { StateCreator } from 'zustand';
 
 export interface CycleSlice {
@@ -14,13 +14,19 @@ export const createCycleSlice: StateCreator<CycleSlice, [], [], CycleSlice> = (s
   totalInitialCapital: '',
   totalNumberOfHeads: '',
   setCycles: (cycles: CycleTable[]) => {
-    const totalInitialCapital = `₱ ${formatNumberToPeso(getTotalSumOf(cycles, 'initialCapital'))}`;
+    const filteredCycleOngoing = filterDataBy(cycles, 'isHarvested', false);
+    const totalInitialCapital = getTotalSumOf(filteredCycleOngoing, 'initialCapital');
+
+    console.log(filteredCycleOngoing);
 
     const totalNumberOfHeads = `${getTotalSumOf(cycles, 'numberOfHeads')}`;
 
     set({
       totalCycles: `${cycles.length}`,
-      totalInitialCapital,
+      totalInitialCapital:
+        totalInitialCapital > 0
+          ? `₱ ${formatNumberToPeso(totalInitialCapital)}`
+          : 'No Active Cycle',
       totalNumberOfHeads
     });
   }
