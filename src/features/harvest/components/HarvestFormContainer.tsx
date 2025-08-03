@@ -31,7 +31,7 @@ const HarvestFormContainer: FC<HarvestFormContainerProps> = ({ cycle, setOpen })
   };
 
   const handleOnSubmit: SubmitHandler<HarvestFormSchema> = async (values) => {
-    createHarvestMutation.mutateAsync(values, {
+    await createHarvestMutation.mutateAsync(values, {
       onSuccess: () => handleHarvestFormClose(),
       onError: () => setOpen(true)
     });

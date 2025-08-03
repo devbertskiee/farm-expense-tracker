@@ -3,7 +3,7 @@ import { Badge } from '@/shared/components/ui/badge';
 import { formatNumberToPeso } from '@/shared/lib/utils';
 import { ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
-import { Calendar, Ham, PiggyBank, Pill, Star } from 'lucide-react';
+import { Calendar, PiggyBank, Star, Syringe, Wheat } from 'lucide-react';
 import { ReactNode } from 'react';
 import { ExpenseTable } from '../service/api';
 import { ExpenseRowActions } from './ExpenseRowActions';
@@ -55,10 +55,10 @@ export const expenseColumn: ColumnDef<ExpenseTable>[] = [
       const className = 'text-accent-foreground size-4!';
 
       if (expenseType === 'feeds') {
-        badgeLogo = <Ham className={className} />;
+        badgeLogo = <Wheat className={className} />;
         label = 'Feeds';
       } else if (expenseType === 'medicine') {
-        badgeLogo = <Pill className={className} />;
+        badgeLogo = <Syringe className={className} />;
         label = 'Medicine';
       } else {
         badgeLogo = <Star className={className} />;

@@ -44,7 +44,7 @@ export const createExpenseSlice: StateCreator<ExpenseSlice, [], [], ExpenseSlice
 
     set({
       overAllExpense: `₱ ${formatNumberToPeso(overAllExpense)}`,
-      totalInvested: `₱ ${totalInvested}`,
+      totalInvested: `₱ ${formatNumberToPeso(totalInvested)}`,
       totalNumberOfFeeds,
       totalAmountOFeeds,
       totalAmountOfMedicines,
