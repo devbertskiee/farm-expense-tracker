@@ -17,8 +17,6 @@ export const createCycleSlice: StateCreator<CycleSlice, [], [], CycleSlice> = (s
     const filteredCycleOngoing = filterDataBy(cycles, 'isHarvested', false);
     const totalInitialCapital = getTotalSumOf(filteredCycleOngoing, 'initialCapital');
 
-    console.log(filteredCycleOngoing);
-
     const totalNumberOfHeads = `${getTotalSumOf(cycles, 'numberOfHeads')}`;
 
     set({

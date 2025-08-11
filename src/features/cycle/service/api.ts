@@ -9,6 +9,14 @@ type CycleTable = Tables<'cycle'> & {
   expense: { totalExpenseCount: number }[];
 };
 
+const fetchCycleById = async (cycleId: string) => {
+  const { data, error } = await DB.from('cycle').select('*').eq('id', cycleId);
+
+  if (error) throw new Error(error.message);
+
+  return data;
+};
+
 const fetchCycles = async () => {
   const cyclesWithHarvestQuery = DB.from('cycle').select(
     `*, expense(totalExpenseCount:count), harvest:harvestId(totalAmount, dateHarvested)`
@@ -88,6 +96,7 @@ const setHarvestId = async (harvestId: string | null, cycleId: string): Promise<
 export {
   addNewCycle,
   deleteCycle,
+  fetchCycleById,
   fetchCycles,
   setCycleStatus,
   setHarvestId,

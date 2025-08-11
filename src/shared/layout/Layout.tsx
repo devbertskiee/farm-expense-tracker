@@ -15,7 +15,7 @@ const Layout = () => {
     // get all users during initial load
     fetchAllUsers();
 
-    //listed to auth changes
+    //listen to auth changes
     const { data } = handleOnAuthStateChanged();
 
     return () => data.subscription.unsubscribe();

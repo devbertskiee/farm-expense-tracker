@@ -22,13 +22,13 @@ const protectedRoutes: Routes = [
   },
   {
     key: 'cycle',
-    path: '/cycle/list',
+    path: '/cycles',
     element: lazy(() => import('@/features/cycle/CycleDashboard')),
     authority: ['admin']
   },
   {
     key: 'cycleExpense',
-    path: '/cycle/:cycleId/expense',
+    path: '/cycles/:cycleId',
     element: lazy(() => import('@/features/expense/ExpenseDashboard')),
     authority: ['admin']
   }

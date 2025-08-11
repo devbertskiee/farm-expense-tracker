@@ -19,6 +19,7 @@ const ExpenseDashboard = () => {
   const { value: openAddExpenseModal, setValue: setOpenAddExpenseModal } = useBoolean(false);
   const params = useParams();
   const cycleId = params.cycleId as string;
+
   const expenseCycleQuery = useExpenseCyclesQuery(cycleId);
 
   if (expenseCycleQuery.isPending) {

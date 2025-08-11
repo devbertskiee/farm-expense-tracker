@@ -11,11 +11,11 @@ const expenseKeys = {
 
 const setExpense = useAppStore.getState().setExpense;
 
-const expenseQueryOptions = (ownerId: string) =>
+const expenseQueryOptions = (cycleId: string) =>
   queryOptions({
-    queryKey: expenseKeys.expense(ownerId),
+    queryKey: expenseKeys.expense(cycleId),
     queryFn: async () => {
-      const results = await fetchExpenseCycles(ownerId);
+      const results = await fetchExpenseCycles(cycleId);
 
       if (results.length > 0) {
         const harvest = await fetchHarvestList({

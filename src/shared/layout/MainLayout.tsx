@@ -1,6 +1,7 @@
-import { Separator, SidebarInset, SidebarProvider, SidebarTrigger } from '@/shared/components/ui';
-import { AppSidebar } from '@/shared/components/sidebar/AppSidebar';
 import View from '@/routes/View';
+import { AppSidebar } from '@/shared/components/sidebar/AppSidebar';
+import { Separator, SidebarInset, SidebarProvider, SidebarTrigger } from '@/shared/components/ui';
+import SiteNavigation from '../components/SiteNavigation';
 
 const MainLayout = () => {
   return (
@@ -11,6 +12,7 @@ const MainLayout = () => {
           <div className='flex items-center gap-2 px-3'>
             <SidebarTrigger />
             <Separator orientation='vertical' className='mr-2 h-4' />
+            <SiteNavigation />
           </div>
         </header>
         <div className='flex flex-1 flex-col gap-4 p-4'>

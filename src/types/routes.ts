@@ -1,5 +1,11 @@
 import { JSX, LazyExoticComponent, ReactNode } from 'react';
 
+export const routePattern = {
+  cycles: '/cycles/:cycleId'
+};
+
+export type RoutePattern = typeof routePattern;
+
 export interface Meta {
   header?: string | ReactNode;
   headerContent?: boolean;
