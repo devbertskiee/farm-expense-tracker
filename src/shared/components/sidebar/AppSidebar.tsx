@@ -1,6 +1,3 @@
-import { ComponentPropsWithRef, FC } from 'react';
-import { Link } from 'react-router';
-import { CalendarRange, Home } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -11,11 +8,14 @@ import {
   SidebarMenuItem,
   SidebarRail
 } from '@/shared/components/ui';
+import { BookHeart, CalendarRange, Home } from 'lucide-react';
+import { ComponentPropsWithRef, FC } from 'react';
+import { Link } from 'react-router';
 
+import { appConfig } from '@/config/app.config';
 import NavMain from '@/shared/components/sidebar/NavMain';
 import { NavUser } from '@/shared/components/sidebar/NavUser';
 import { PATH } from '@/shared/lib/path';
-import { appConfig } from '@/config/app.config';
 
 const navItems = [
   {
@@ -27,6 +27,11 @@ const navItems = [
     title: 'Cycles',
     url: PATH.toCycleDashboard(),
     icon: CalendarRange
+  },
+  {
+    title: 'Notes',
+    url: PATH.toNotesDashboard(),
+    icon: BookHeart
   }
 ];
 
