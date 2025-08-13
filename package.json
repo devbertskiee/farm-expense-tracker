@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && pnpm velite:build && vite build",
+    "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "shadcn": "pnpx shadcn@latest add",
@@ -17,8 +17,7 @@
     "supabase-status": "pnpx supabase status",
     "supabase-reset": "pnpx supabase db reset",
     "supabase-types": "pnpx supabase gen types typescript --local > src/shared/db/database.types.ts",
-    "supabase-migrate": "pnpx supabase db diff -f",
-    "velite:build": "pnpx velite build"
+    "supabase-migrate": "pnpx supabase db diff -f"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
