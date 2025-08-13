@@ -12,14 +12,17 @@ const useMDXComponent = (code: string) => {
 const components = {
   h1: ({ className, ...props }: CommonProps) => (
     <h1
-      className={cn('mt-2 scroll-m-20 text-4xl font-bold tracking-tight', className)}
+      className={cn(
+        'mt-2 scroll-m-20 text-4xl text-accent-foreground font-bold tracking-tight',
+        className
+      )}
       {...props}
     />
   ),
   h2: ({ className, ...props }: CommonProps) => (
     <h2
       className={cn(
-        'mt-10 scroll-m-20 border-b pb-1 text-3xl font-semibold tracking-tight first:mt-0',
+        'mt-10 scroll-m-20 border-b pb-1 text-accent-foreground text-3xl font-semibold tracking-tight first:mt-0',
         className
       )}
       {...props}
@@ -27,25 +30,37 @@ const components = {
   ),
   h3: ({ className, ...props }: CommonProps) => (
     <h3
-      className={cn('mt-8 scroll-m-20 text-2xl font-semibold tracking-tight', className)}
+      className={cn(
+        'mt-8 scroll-m-20 text-accent-foreground text-2xl font-semibold tracking-tight',
+        className
+      )}
       {...props}
     />
   ),
   h4: ({ className, ...props }: CommonProps) => (
     <h4
-      className={cn('mt-8 scroll-m-20 text-xl font-semibold tracking-tight', className)}
+      className={cn(
+        'mt-8 scroll-m-20 text-xl text-accent-foreground font-semibold tracking-tight',
+        className
+      )}
       {...props}
     />
   ),
   h5: ({ className, ...props }: CommonProps) => (
     <h5
-      className={cn('mt-8 scroll-m-20 text-lg font-semibold tracking-tight', className)}
+      className={cn(
+        'mt-8 scroll-m-20 text-accent-foreground text-lg font-semibold tracking-tight',
+        className
+      )}
       {...props}
     />
   ),
   h6: ({ className, ...props }: CommonProps) => (
     <h6
-      className={cn('mt-8 scroll-m-20 text-base font-semibold tracking-tight', className)}
+      className={cn(
+        'mt-8 scroll-m-20 text-base text-accent-foreground font-semibold tracking-tight',
+        className
+      )}
       {...props}
     />
   ),
@@ -100,13 +115,13 @@ const components = {
   ),
   pre: ({ className, ...props }: CommonProps) => (
     <pre
-      className={cn('mb-4 mt-6 overflow-x-auto rounded-lg border bg-black py-4', className)}
+      className={cn('mb-4 mt-6 font-sans overflow-x-auto rounded-lg py-4', className)}
       {...props}
     />
   ),
   code: ({ className, ...props }: CommonProps) => (
     <code
-      className={cn('relative rounded border px-[0.3rem] py-[0.2rem] font-mono text-sm', className)}
+      className={cn('relative rounded  px-[0.3rem] py-[0.2rem] font-sans text-[16px]', className)}
       {...props}
     />
   )

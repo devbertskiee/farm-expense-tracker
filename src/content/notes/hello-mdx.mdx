@@ -7,7 +7,7 @@ date: '2024-06-01'
 
 `MDX Blog Template` is a simple implementation of a markdown static blog. Built with Next.js 14 and velite js.
 
-## Table of Contents
+### Table of Contents
 
 - [Features](#features)
 
@@ -17,7 +17,7 @@ date: '2024-06-01'
 
 - [Resources](#resources)
 
-## Features
+### Features
 
 - MDX Components
 
@@ -25,7 +25,7 @@ date: '2024-06-01'
 
 - Syntax Highlighting of code.
 
-## Used Technologies
+### Used Technologies
 
 - [Next.js](https://nextjs.org/) : Harness the power of Next.js, leveraging its static site generation (SSG) capabilities to create a user interface.
 
@@ -39,7 +39,7 @@ date: '2024-06-01'
 
 - [Rehype-Pretty-Code](https://rehype-pretty.pages.dev/) : Rehype plugin powered by the `shiki` syntax highlighter that provides beautiful code blocks for Markdown or MDX
 
-## Run Locally
+### Run Locally
 
 To get a copy of MDX Blog Template up and running on your local machine, follow these steps:
 
@@ -61,6 +61,32 @@ To get a copy of MDX Blog Template up and running on your local machine, follow 
 
    ```bash
    npm install
+   ```
+
+   ```tsx
+   interface MdxProps {
+     code: string;
+     components?: Record<string, React.ComponentType>;
+   }
+
+   export function MDXContent({ code, components }: MdxProps) {
+     const Component = useMDXComponent(code);
+     return <Component components={{ Image, ...components }} />;
+   }
+
+   interface MdxProps {
+     code: string;
+   }
+
+   export function Mdx({ code }: MdxProps) {
+     const Component = useMDXComponent(code);
+
+     return (
+       <div className='mdx'>
+         <Component components={components} />
+       </div>
+     );
+   }
    ```
 
 3. **Run the Development Server**:

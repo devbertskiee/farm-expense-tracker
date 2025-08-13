@@ -1,7 +1,8 @@
 import { JSX, LazyExoticComponent, ReactNode } from 'react';
 
 export const routePattern = {
-  cycles: '/cycles/:cycleId'
+  cycles: '/cycles/:cycleId',
+  notes: '/notes/:slug'
 };
 
 export type RoutePattern = typeof routePattern;

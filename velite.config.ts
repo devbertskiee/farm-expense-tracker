@@ -15,6 +15,7 @@ const notes = defineCollection({
       description: s.string().max(999).optional(),
       published: s.boolean().default(true),
       date: s.isodate(),
+      isImportant: s.boolean().default(false),
       body: s.mdx()
     })
     .transform(computedFields)
@@ -26,17 +27,16 @@ export default defineConfig({
     data: '.velite',
     assets: 'public/static',
     base: '/static/',
-    name: '[name]-[hash:6].[ext]'
-    // clean: true
+    name: '[name]-[hash:6].[ext]',
+    clean: true
   },
   collections: { notes },
   mdx: {
     rehypePlugins: [
       [
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-
-        rehypePrettyCode,
-        { theme: 'dracula' }
+        rehypePrettyCode as any,
+        { theme: 'poimandres' }
       ]
     ]
   }

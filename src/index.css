@@ -188,7 +188,7 @@
   }
 
   [data-rehype-pretty-code-figure] [data-highlighted-chars] {
-    @apply rounded bg-zinc-600/50;
+    @apply rounded bg-accent-foreground;
     box-shadow: 0 0 0 4px rgb(82 82 91 / 0.5);
   }
 

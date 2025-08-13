@@ -37,6 +37,12 @@ const protectedRoutes: Routes = [
     path: '/notes',
     element: lazy(() => import('@/features/notes/NotesDashboard')),
     authority: ['admin']
+  },
+  {
+    key: 'noteItems',
+    path: '/notes/:slug',
+    element: lazy(() => import('@/features/notes/NoteItemPage')),
+    authority: ['admin']
   }
 ];
 

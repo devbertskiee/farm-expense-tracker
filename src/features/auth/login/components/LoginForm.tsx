@@ -44,7 +44,7 @@ export const LoginForm: FC<LoginFormProps> = ({ form, onSubmit }) => {
         <div className='flex flex-col gap-4'>
           <Card>
             <CardHeader className='flex items-center justify-center gap-1'>
-              <ProfileImage className='h-16 w-12' src={appConfig.logoUrl} email='email@email.com' />
+              <ProfileImage className='size-13' src={appConfig.logoUrl} email='email@email.com' />
               <div>
                 <CardTitle className=' text-2xl lg:text-3xl  capitalize text-accent-foreground'>
                   Piggy-Beez

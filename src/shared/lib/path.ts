@@ -15,7 +15,8 @@ const cycleRoute = {
 };
 
 const notesRoute = {
-  toNotesDashboard: () => `${NOTES_PATH}`
+  toNotesDashboard: () => `${NOTES_PATH}`,
+  toNoteItem: (slug: string) => `${NOTES_PATH}/${slug}`
 };
 
 const expenseRoute = {
