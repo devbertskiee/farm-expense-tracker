@@ -15,8 +15,6 @@ date: '2024-06-01'
 
 - [Run Locally](#run-locally)
 
-- [Resources](#resources)
-
 ### Features
 
 - MDX Components
@@ -64,29 +62,67 @@ To get a copy of MDX Blog Template up and running on your local machine, follow 
    ```
 
    ```tsx
-   interface MdxProps {
-     code: string;
-     components?: Record<string, React.ComponentType>;
-   }
+   import rehypeShiki from '@shikijs/rehype';
+   import {
+     transformerNotationDiff,
+     transformerNotationErrorLevel,
+     transformerNotationFocus,
+     transformerNotationHighlight
+   } from '@shikijs/transformers';
+   import rehypeSlug from 'rehype-slug';
+   import { defineCollection, defineConfig, s } from 'velite';
 
-   export function MDXContent({ code, components }: MdxProps) {
-     const Component = useMDXComponent(code);
-     return <Component components={{ Image, ...components }} />;
-   }
+   const computedFields = <T extends { slug: string }>(data: T) => ({
+     ...data,
+     slugAsParams: data.slug.split('/').slice(1).join('/')
+   });
 
-   interface MdxProps {
-     code: string;
-   }
+   const notes = defineCollection({
+     name: 'Notes',
+     pattern: 'notes/**/*.mdx',
+     schema: s
+       .object({
+         slug: s.path(),
+         title: s.string().max(99),
+         description: s.string().max(999).optional(),
+         published: s.boolean().default(true),
+         date: s.isodate(),
+         isImportant: s.boolean().default(false),
+         body: s.mdx()
+       })
+       .transform(computedFields)
+   });
 
-   export function Mdx({ code }: MdxProps) {
-     const Component = useMDXComponent(code);
-
-     return (
-       <div className='mdx'>
-         <Component components={components} />
-       </div>
-     );
-   }
+   export default defineConfig({
+     root: 'src/content',
+     output: {
+       data: '.velite',
+       assets: 'public/static',
+       base: '/static/',
+       name: '[name]-[hash:6].[ext]',
+       clean: true
+     },
+     collections: { notes },
+     mdx: {
+       rehypePlugins: [
+         // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         rehypeSlug as any,
+         [
+           // eslint-disable-next-line @typescript-eslint/no-explicit-any
+           rehypeShiki as any,
+           {
+             theme: 'poimandres',
+             transformers: [
+               transformerNotationDiff({ matchAlgorithm: 'v3' }),
+               transformerNotationHighlight({ matchAlgorithm: 'v3' }),
+               transformerNotationFocus({ matchAlgorithm: 'v3' }),
+               transformerNotationErrorLevel({ matchAlgorithm: 'v3' })
+             ]
+           }
+         ]
+       ]
+     }
+   });
    ```
 
 3. **Run the Development Server**:

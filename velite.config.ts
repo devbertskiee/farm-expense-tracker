@@ -1,4 +1,11 @@
-import rehypePrettyCode from 'rehype-pretty-code';
+import rehypeShiki from '@shikijs/rehype';
+import {
+  transformerNotationDiff,
+  transformerNotationErrorLevel,
+  transformerNotationFocus,
+  transformerNotationHighlight
+} from '@shikijs/transformers';
+import rehypeSlug from 'rehype-slug';
 import { defineCollection, defineConfig, s } from 'velite';
 const computedFields = <T extends { slug: string }>(data: T) => ({
   ...data,
@@ -33,10 +40,20 @@ export default defineConfig({
   collections: { notes },
   mdx: {
     rehypePlugins: [
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      rehypeSlug as any,
       [
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        rehypePrettyCode as any,
-        { theme: 'poimandres' }
+        rehypeShiki as any,
+        {
+          theme: 'poimandres',
+          transformers: [
+            transformerNotationDiff({ matchAlgorithm: 'v3' }),
+            transformerNotationHighlight({ matchAlgorithm: 'v3' }),
+            transformerNotationFocus({ matchAlgorithm: 'v3' }),
+            transformerNotationErrorLevel({ matchAlgorithm: 'v3' })
+          ]
+        }
       ]
     ]
   }
