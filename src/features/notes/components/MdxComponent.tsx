@@ -124,7 +124,7 @@ const components = {
   pre: ({ className, ...props }: ComponentsProps) => (
     <pre
       className={cn(
-        'mb-4 mt-6 overflow-x-auto px-4 font-code! bg-background! text-sm rounded-lg  border py-3',
+        'mb-4 mt-6 overflow-x-auto px-4 lg:mr-4 font-code! bg-background! text-sm rounded-lg  border py-3',
         className
       )}
       {...props}
@@ -133,7 +133,7 @@ const components = {
   code: ({ className, ...props }: ComponentsProps) => (
     <code
       className={cn(
-        'relative rounded font-code! bg-background! text-primary py-[0.2rem] font-light !text-sm',
+        'relative rounded font-code! bg-background! text-primary py-[0.2rem] !text-sm',
         className
       )}
       {...props}
@@ -160,7 +160,7 @@ export function Mdx({ code }: MdxProps) {
   const Component = useMDXComponent(code);
 
   return (
-    <div className='mdx'>
+    <div>
       <Component components={components} />
     </div>
   );
