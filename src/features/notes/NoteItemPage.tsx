@@ -27,7 +27,7 @@ const NoteItemPage = () => {
 
   return (
     <PageContainer className='w-full'>
-      <Card className='w-full lg:w-5xl p-0 m-auto bg-sidebar'>
+      <Card className='w-full lg:w-5xl m-auto bg-sidebar'>
         <CardHeader>
           <CardTitle className='flex lg:items-center gap-2 lg:gap-0 font-sans justify-between text-3xl lg:text-4xl flex-col lg:flex-row text-accent-foreground'>
             <p>{note.title}</p>
