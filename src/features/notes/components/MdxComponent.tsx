@@ -77,10 +77,10 @@ const components = {
     <p className={cn('leading-7 [&:not(:first-child)]:mt-6', className)} {...props} />
   ),
   ul: ({ className, ...props }: ComponentsProps) => (
-    <ul className={cn('my-6 ml-6 list-disc', className)} {...props} />
+    <ul className={cn('my-6 list-disc', className)} {...props} />
   ),
   ol: ({ className, ...props }: ComponentsProps) => (
-    <ol className={cn('my-6 ml-6 list-decimal', className)} {...props} />
+    <ol className={cn('my-6 list-decimal', className)} {...props} />
   ),
   li: ({ className, ...props }: ComponentsProps) => (
     <li className={cn('mt-2', className)} {...props} />

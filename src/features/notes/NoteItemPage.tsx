@@ -19,7 +19,7 @@ const NoteItemPage = () => {
 
   return (
     <PageContainer className='w-full'>
-      <article className='container bg-black/30 rounded-lg px-4 lg:px-8 relative m-auto max-w-3xl py-6 lg:py-10'>
+      <article className='container  rounded-lg px-4 lg:px-8 relative m-auto max-w-3xl py-6 lg:py-10'>
         <div>
           {note.date && (
             <time dateTime={note.date} className='block text-sm text-muted-foreground'>
