@@ -1,14 +1,6 @@
 import { notes } from '#velite';
 import PageContainer from '@/shared/components/PageContainer';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Separator
-} from '@/shared/components/ui';
-import { format } from 'date-fns';
+import { formatDate } from '@/shared/lib/utils';
 import { Navigate, useParams } from 'react-router';
 import { Mdx } from './components/MdxComponent';
 
@@ -27,23 +19,23 @@ const NoteItemPage = () => {
 
   return (
     <PageContainer className='w-full'>
-      <Card className='w-full lg:w-5xl m-auto bg-sidebar'>
-        <CardHeader>
-          <CardTitle className='flex lg:items-center gap-2 lg:gap-0 font-sans justify-between text-3xl lg:text-4xl flex-col lg:flex-row text-accent-foreground'>
-            <p>{note.title}</p>
-            <span className='text-sm font-normal text-muted-foreground'>
-              Published {format(note.date, 'PPP')}
-            </span>
-          </CardTitle>
-          {note.description && (
-            <CardDescription className='text-[16px]'>{note.description}</CardDescription>
+      <article className='container bg-black/30 rounded-lg px-4 lg:px-8 relative m-auto max-w-3xl py-6 lg:py-10'>
+        <div>
+          {note.date && (
+            <time dateTime={note.date} className='block text-sm text-muted-foreground'>
+              Published on {formatDate(note.date)}
+            </time>
           )}
-        </CardHeader>
-        <CardContent>
-          <Separator className='mb-3' />
+
+          <h2 className='mt-2 inline-block text-4xl font-bold capitalize leading-tight text-primary lg:text-5xl'>
+            {note.title}
+          </h2>
+          {note.description && (
+            <h3 className='text-muted-foreground inline-block mb-4'>{note.description}</h3>
+          )}
           <Mdx code={note.body} />
-        </CardContent>
-      </Card>
+        </div>
+      </article>
     </PageContainer>
   );
 };

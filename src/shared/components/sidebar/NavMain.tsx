@@ -1,6 +1,3 @@
-import { FC } from 'react';
-import { Link, useLocation } from 'react-router';
-import { LucideIcon } from 'lucide-react';
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -8,6 +5,9 @@ import {
   SidebarMenuButton,
   SidebarMenuItem
 } from '@/shared/components/ui';
+import { LucideIcon } from 'lucide-react';
+import { FC } from 'react';
+import { Link, useLocation } from 'react-router';
 
 type NavMainProps = {
   items: {
@@ -22,7 +22,7 @@ const NavMain: FC<NavMainProps> = ({ items }) => {
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel>Features</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <SidebarMenuItem key={item.title}>

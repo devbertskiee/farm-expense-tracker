@@ -100,10 +100,7 @@ const SiteNavigation = () => {
 
           return (
             <div className='flex items-center gap-2' key={crumb.path}>
-              <BreadcrumbItem
-                className='hover:text-accent-foreground transition-all'
-                key={crumb.path}
-              >
+              <BreadcrumbItem className='hover:text-primary transition-all' key={crumb.path}>
                 <Link to={crumb.path}>{crumb.name}</Link>
               </BreadcrumbItem>
               <BreadcrumbSeparator />

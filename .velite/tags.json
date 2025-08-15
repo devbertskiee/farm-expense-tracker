@@ -1,0 +1,27 @@
+[
+  {
+    "name": "ReactJs",
+    "slug": "reactjs",
+    "permalink": "/reactjs"
+  },
+  {
+    "name": "Personal",
+    "slug": "personal",
+    "permalink": "/personal"
+  },
+  {
+    "name": "Typescript",
+    "slug": "typescript",
+    "permalink": "/typescript"
+  },
+  {
+    "name": "Movies",
+    "slug": "movies",
+    "permalink": "/movies"
+  },
+  {
+    "name": "Other",
+    "slug": "other",
+    "permalink": "/other"
+  }
+]

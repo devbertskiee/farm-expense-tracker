@@ -1,0 +1,14 @@
+- name: ReactJs
+  slug: reactjs
+
+- name: Personal
+  slug: personal
+
+- name: Typescript
+  slug: typescript
+
+- name: Movies
+  slug: movies
+
+- name: Other
+  slug: other

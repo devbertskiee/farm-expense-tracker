@@ -83,13 +83,6 @@ export const cycleColumns: ColumnDef<CycleTable>[] = [
     sortingFn: 'datetime'
   },
 
-  // {
-  //   accessorKey: 'users',
-  //   header: 'Owner',
-  //   cell: ({ row }) => {
-  //     return <span className='text-muted-foreground'>{row.original.}</span>;
-  //   }
-  // },
   {
     id: 'actions',
     cell: ({ row }) => <CycleRowActions row={row} />

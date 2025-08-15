@@ -28,8 +28,19 @@ const notes = defineCollection({
     .transform(computedFields)
 });
 
+const tags = defineCollection({
+  name: 'tag',
+  pattern: 'tags/index.yml',
+  schema: s
+    .object({
+      name: s.string().max(20),
+      slug: s.slug('global', ['admin', 'login'])
+    })
+    .transform((data) => ({ ...data, permalink: `/${data.slug}` }))
+});
+
 export default defineConfig({
-  root: 'src/content',
+  root: 'src/features/notes/content',
   output: {
     data: '.velite',
     assets: 'public/static',
@@ -37,7 +48,7 @@ export default defineConfig({
     name: '[name]-[hash:6].[ext]',
     clean: true
   },
-  collections: { notes },
+  collections: { notes, tags },
   mdx: {
     rehypePlugins: [
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

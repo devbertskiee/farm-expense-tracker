@@ -6,3 +6,6 @@ type Collections = typeof __vc.collections
 
 export type Notes = Collections['notes']['schema']['_output']
 export declare const notes: Notes[]
+
+export type tag = Collections['tags']['schema']['_output']
+export declare const tags: tag[]
