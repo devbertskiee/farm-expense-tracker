@@ -10,5 +10,8 @@
 - name: Movies
   slug: movies
 
+- name: Accounts
+  slug: accounts
+
 - name: Other
   slug: other

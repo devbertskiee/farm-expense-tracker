@@ -30,9 +30,7 @@ const NoteItemPage = () => {
           <h2 className='mt-2 inline-block text-4xl font-bold capitalize leading-tight text-primary lg:text-5xl'>
             {note.title}
           </h2>
-          {note.description && (
-            <h3 className='text-muted-foreground inline-block mb-4'>{note.description}</h3>
-          )}
+          {note.description && <h3 className='text-muted-foreground mb-4'>{note.description}</h3>}
           <Mdx code={note.body} />
         </div>
       </article>

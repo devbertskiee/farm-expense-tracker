@@ -20,6 +20,11 @@
     "permalink": "/movies"
   },
   {
+    "name": "Accounts",
+    "slug": "accounts",
+    "permalink": "/accounts"
+  },
+  {
     "name": "Other",
     "slug": "other",
     "permalink": "/other"
