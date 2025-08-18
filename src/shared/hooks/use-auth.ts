@@ -31,7 +31,7 @@ const useAuth = () => {
     return DB.auth.onAuthStateChange((_event, session) => {
       if (_event === 'SIGNED_IN' && session) {
         signedInSuccess(session?.access_token);
-        setCurrentUser({ ...session.user, authority: ['admin'] });
+        setCurrentUser({ ...session.user });
       }
     });
   };
@@ -47,8 +47,7 @@ const useAuth = () => {
           signedInSuccess(session?.access_token || '');
           if (data.user) {
             setCurrentUser({
-              ...data.user,
-              authority: ['admin']
+              ...data.user
             });
           }
 

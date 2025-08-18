@@ -16,22 +16,27 @@ import { appConfig } from '@/config/app.config';
 import NavMain from '@/shared/components/sidebar/NavMain';
 import { NavUser } from '@/shared/components/sidebar/NavUser';
 import { PATH } from '@/shared/lib/path';
+import { UserRole } from '@/types/auth';
+import { NavItem } from '@/types/common';
 
-const navItems = [
+const navItems: NavItem[] = [
   {
     title: 'Dashboard',
     url: PATH.toDashboard(),
-    icon: Home
+    icon: Home,
+    requiredRole: [UserRole.ADMIN, UserRole.USER]
   },
   {
     title: 'Cycles',
     url: PATH.toCycleDashboard(),
-    icon: CalendarRange
+    icon: CalendarRange,
+    requiredRole: [UserRole.ADMIN, UserRole.USER]
   },
   {
     title: 'Notes',
     url: PATH.toNotesDashboard(),
-    icon: BookHeart
+    icon: BookHeart,
+    requiredRole: [UserRole.ADMIN]
   }
 ];
 

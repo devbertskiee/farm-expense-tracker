@@ -25,7 +25,7 @@ const AllRoutes = () => {
             path={route.path}
             element={
               <AuthorityGuard
-                userAuthority={currentUser?.authority || []}
+                userAuthority={currentUser?.user_metadata?.role}
                 authority={route.authority}
               >
                 <AppRoute component={route.element} {...route.meta} />

@@ -1,11 +1,7 @@
 import { User } from '@supabase/supabase-js';
 import { StateCreator } from 'zustand';
 
-type CurrentUser =
-  | (User & {
-      authority: string[];
-    })
-  | null;
+type CurrentUser = User | null;
 
 export interface UserSlice {
   users: User[];
