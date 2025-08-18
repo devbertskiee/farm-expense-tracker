@@ -33,8 +33,6 @@ const AllRoutes = () => {
             }
           />
         ))}
-        <Route path='/not-found' element={<NotFoundPage />} />
-        <Route path='*' element={<NotFoundPage />} />
       </Route>
 
       {/* Public */}
@@ -47,6 +45,8 @@ const AllRoutes = () => {
           />
         ))}
       </Route>
+      <Route path='/not-found' element={<NotFoundPage />} />
+      <Route path='*' element={<NotFoundPage />} />
     </Routes>
   );
 };

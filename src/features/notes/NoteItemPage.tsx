@@ -27,7 +27,7 @@ const NoteItemPage = () => {
             </time>
           )}
 
-          <h2 className='mt-2 inline-block text-4xl font-bold capitalize leading-tight text-primary lg:text-5xl'>
+          <h2 className='mt-2 inline-block text-4xl font-bold capitalize leading-tight text-primary'>
             {note.title}
           </h2>
           {note.description && <h3 className='text-muted-foreground mb-4'>{note.description}</h3>}
