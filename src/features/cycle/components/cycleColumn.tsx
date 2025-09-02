@@ -3,7 +3,7 @@ import { Badge } from '@/shared/components/ui/badge';
 import { PATH } from '@/shared/lib/path';
 import { formatNumberToPeso } from '@/shared/lib/utils';
 import { ColumnDef } from '@tanstack/react-table';
-import { format } from 'date-fns';
+import { format, intervalToDuration, startOfToday } from 'date-fns';
 import { Calendar, CircleCheck, Loader, PiggyBank } from 'lucide-react';
 import { Link } from 'react-router';
 import { CycleTable } from '../service/api';
@@ -81,6 +81,27 @@ export const cycleColumns: ColumnDef<CycleTable>[] = [
       );
     },
     sortingFn: 'datetime'
+  },
+
+  {
+    id: 'totalDays',
+    header: 'Days (From Purchased)',
+    cell: ({ row }) => {
+      const purchasedDate = row.original.datePurchased;
+      const today = startOfToday();
+
+      const { months, days } = intervalToDuration({
+        start: purchasedDate,
+        end: today
+      });
+
+      return !row.original.isHarvested ? (
+        <p>
+          {months ? `${months} ${months > 1 ? 'months' : 'month'}` : null} and{' '}
+          {days ? `${days} ${days > 1 ? 'days' : 'day'}` : null}
+        </p>
+      ) : null;
+    }
   },
 
   {
