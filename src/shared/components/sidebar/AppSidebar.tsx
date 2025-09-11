@@ -8,7 +8,7 @@ import {
   SidebarMenuItem,
   SidebarRail
 } from '@/shared/components/ui';
-import { BookHeart, CalendarRange, Home } from 'lucide-react';
+import { CalendarRange, Home } from 'lucide-react';
 import { ComponentPropsWithRef, FC } from 'react';
 import { Link } from 'react-router';
 
@@ -31,12 +31,6 @@ const navItems: NavItem[] = [
     url: PATH.toCycleDashboard(),
     icon: CalendarRange,
     requiredRole: [UserRole.ADMIN, UserRole.USER]
-  },
-  {
-    title: 'Notes',
-    url: PATH.toNotesDashboard(),
-    icon: BookHeart,
-    requiredRole: [UserRole.ADMIN]
   }
 ];
 

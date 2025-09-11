@@ -32,18 +32,6 @@ const protectedRoutes: Routes = [
     path: '/cycles/:cycleId',
     element: lazy(() => import('@/features/expense/ExpenseDashboard')),
     authority: [UserRole.ADMIN, UserRole.USER]
-  },
-  {
-    key: 'notes',
-    path: '/notes',
-    element: lazy(() => import('@/features/notes/NotesDashboard')),
-    authority: [UserRole.ADMIN]
-  },
-  {
-    key: 'noteItems',
-    path: '/notes/:slug',
-    element: lazy(() => import('@/features/notes/NoteItemPage')),
-    authority: [UserRole.ADMIN]
   }
 ];
 

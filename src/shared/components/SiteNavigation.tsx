@@ -1,4 +1,3 @@
-import { notes } from '#velite';
 import { CycleTable, fetchCycleById } from '@/features/cycle/service/api';
 import { cycleQueryOptions } from '@/features/cycle/service/queries';
 import { useAppStore } from '@/store/useStore';
@@ -68,18 +67,6 @@ const SiteNavigation = () => {
           id: existingCycleUuids,
           name: existingCycle.cycleName,
           pattern: routePattern.cycles
-        });
-      }
-    }
-
-    if (routeHistory.includes('notes')) {
-      const noteSlug = routeHistory.find((s) => s.includes('-'));
-      if (noteSlug) {
-        const note = notes.find((n) => n.slugAsParams === noteSlug);
-        setCurrentRoute({
-          id: noteSlug,
-          name: note?.title || '',
-          pattern: routePattern.notes
         });
       }
     }
