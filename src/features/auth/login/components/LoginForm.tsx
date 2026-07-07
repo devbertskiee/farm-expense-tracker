@@ -47,7 +47,7 @@ export const LoginForm: FC<LoginFormProps> = ({ form, onSubmit }) => {
               <ProfileImage className='size-13' src={appConfig.logoUrl} email='email@email.com' />
               <div>
                 <CardTitle className=' text-2xl lg:text-3xl  capitalize text-accent-foreground'>
-                  Piggy-Beez
+                  Farm Expense
                 </CardTitle>
               </div>
             </CardHeader>

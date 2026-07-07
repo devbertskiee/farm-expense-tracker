@@ -14,7 +14,7 @@ export type AppConfig = {
 };
 
 export const appConfig: AppConfig = {
-  name: 'Piggy Beez',
+  name: 'Farm Expense',
   icon: PiggyBank,
   logoUrl: LOGO_URL,
   authenticatedEntryPath: PATH.toCycleDashboard(),
